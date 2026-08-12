@@ -1,0 +1,294 @@
+{% extends 'base.html' %}
+
+{% block title %}Program Pemberdayaan Masyarakat{% endblock %}
+{% block meta_description %}Dokumentasi dan luaran program pemberdayaan masyarakat di Desa Sumberagung.{% endblock %}
+
+
+{% block content %}
+<!-- 1. Hero Section -->
+<header class="relative w-full min-h-[45vh] md:min-h-[55vh] flex items-center justify-center overflow-hidden mb-12">
+  <div class="absolute inset-0 w-full h-full">
+    <div class="bg-cover bg-center w-full h-full absolute inset-0 z-0" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAFwJgpOzUbGPJe00FCcQIyS5gtQAlJsuCMpgeo2GJP34zsHPq6XQFYjpkrwdiWpRiHJOtH8RpLSi9jDxkCYlqR9z_9gGBDE5XNh6T7dFZD-aFkz_-UQDLtnCOr-NBbivOuGEUlWO9eIXYISEe6bYQOqPpb0fb4llp4HTKwX2hkaza1XbDYAtMlWhF_9KW9uojrXPejV6iWDKOzVSctBPE2VXgSzP5Lgf01A6RRsrU11-vJGgkZwUmD')"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-surface z-10"></div>
+  </div>
+  
+  <div class="relative z-20 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center py-16">
+    <span data-aos="zoom-in" class="inline-block px-4 py-1.5 rounded-full bg-primary-container/30 text-white backdrop-blur-md font-label-md text-xs font-bold uppercase tracking-wider mb-6 shadow-sm border border-white/20">
+      Pembangunan & Kemandirian
+    </span>
+    <h1 data-aos="fade-up" data-aos-delay="100" class="font-display-lg text-3xl md:text-5xl text-white font-bold mb-4 md:w-3/4 mx-auto drop-shadow-md">
+      Program <span class="text-primary-fixed">Pemberdayaan Masyarakat</span>
+    </h1>
+    <p data-aos="fade-up" data-aos-delay="200" class="font-body-lg text-sm md:text-base text-white/90 md:w-2/3 mx-auto leading-relaxed">
+      Berbagai program pemberdayaan dilaksanakan untuk mendukung pengembangan potensi Desa Sumberagung melalui pendekatan kolaboratif antara masyarakat, perangkat desa, dan mahasiswa. Program-program ini berfokus pada penguatan ekonomi lokal, peningkatan kualitas kesehatan masyarakat, pelestarian lingkungan, serta pemanfaatan teknologi digital sebagai sarana pembangunan desa yang berkelanjutan.
+    </p>
+  </div>
+</header>
+
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-section-gap space-y-12">
+  
+  <!-- 2. Fokus Program -->
+  <section class="bg-surface rounded-3xl p-6 md:p-10 border border-outline-variant/60 shadow-sm" data-aos="fade-up">
+    <div class="text-center max-w-3xl mx-auto space-y-4">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-primary/10 text-primary font-label-sm text-xs font-bold uppercase tracking-wider">
+        Prioritas Pembangunan
+      </span>
+      <h2 class="font-headline-lg text-2xl md:text-3xl text-primary font-bold">
+        Dua Fokus Utama Pemberdayaan
+      </h2>
+      <p class="font-body-md text-on-surface-variant text-sm md:text-base leading-relaxed">
+        Berdasarkan hasil observasi lapangan dan diskusi bersama masyarakat serta perangkat desa, pelaksanaan program difokuskan pada dua bidang utama yang dinilai memiliki urgensi tinggi sekaligus potensi keberlanjutan, yaitu penguatan UMKM melalui digitalisasi serta peningkatan kualitas kesehatan dan lingkungan masyarakat.
+      </p>
+    </div>
+  </section>
+
+  <!-- 3. Visual Diagram Struktur Pilar -->
+  <section class="bg-surface rounded-3xl p-6 md:p-10 border border-outline-variant/60 shadow-sm" data-aos="fade-up">
+    <h3 class="font-label-md text-xs font-bold text-primary uppercase tracking-wider text-center mb-8">Peta Konsep Struktur Program Pemberdayaan</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 relative">
+      <!-- Divider Line (Middle) -->
+      <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-outline-variant/60"></div>
+      
+      <!-- Pilar 1: Digitalisasi UMKM -->
+      <div class="space-y-4">
+        <div class="bg-primary text-white p-4 rounded-2xl flex items-center gap-3 shadow-md">
+          <span class="material-symbols-outlined text-2xl">storefront</span>
+          <span class="font-bold text-sm md:text-base">1. Digitalisasi & Penguatan UMKM</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="p-3 bg-surface-container-low rounded-xl border border-outline-variant/40 font-semibold text-on-surface">📊 Pendataan UMKM</div>
+          <div class="p-3 bg-surface-container-low rounded-xl border border-outline-variant/40 font-semibold text-on-surface">💻 Dashboard UMKM</div>
+          <div class="p-3 bg-surface-container-low rounded-xl border border-outline-variant/40 font-semibold text-on-surface">💳 Integrasi QRIS</div>
+          <div class="p-3 bg-surface-container-low rounded-xl border border-outline-variant/40 font-semibold text-on-surface">🏷️ Branding Usaha</div>
+          <div class="p-3 bg-surface-container-low rounded-xl border border-outline-variant/40 font-semibold text-on-surface">📦 Kemasan Produk</div>
+          <div class="p-3 bg-surface-container-low rounded-xl border border-outline-variant/40 font-semibold text-on-surface">📈 Pemasaran Digital</div>
+        </div>
+      </div>
+
+      <!-- Pilar 2: Desa Selaras -->
+      <div class="space-y-4">
+        <div class="bg-secondary text-white p-4 rounded-2xl flex items-center gap-3 shadow-md">
+          <span class="material-symbols-outlined text-2xl">eco</span>
+          <span class="font-bold text-sm md:text-base">2. Program Desa Selaras</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="p-3 bg-surface-container-low rounded-xl border border-outline-variant/40 font-semibold text-on-surface">🩺 Posyandu Warga</div>
+          <div class="p-3 bg-surface-container-low rounded-xl border border-outline-variant/40 font-semibold text-on-surface">🧼 Pola Hidup PHBS</div>
+          <div class="p-3 bg-surface-container-low rounded-xl border border-outline-variant/40 font-semibold text-on-surface">🧸 Cegah Stunting</div>
+          <div class="p-3 bg-surface-container-low rounded-xl border border-outline-variant/40 font-semibold text-on-surface">📱 Literasi Digital</div>
+          <div class="p-3 bg-surface-container-low rounded-xl border border-outline-variant/40 font-semibold text-on-surface">🗑️ Kelola Sampah</div>
+          <div class="p-3 bg-surface-container-low rounded-xl border border-outline-variant/40 font-semibold text-on-surface">🎒 Edukasi Anak</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Program 1: Digitalisasi UMKM -->
+  <section class="bg-surface rounded-3xl p-6 md:p-10 border border-outline-variant/60 shadow-sm" data-aos="fade-up">
+    <div class="flex flex-col lg:flex-row gap-8">
+      <div class="lg:w-2/3 space-y-6">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 bg-primary/10 text-primary rounded-xl flex items-center justify-center">
+            <span class="material-symbols-outlined text-2xl">storefront</span>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-primary uppercase tracking-wide">Program Fokus 1</span>
+            <h2 class="font-headline-md text-xl md:text-2xl text-on-surface font-bold">Transformasi UMKM Melalui Digitalisasi</h2>
+          </div>
+        </div>
+        
+        <p class="font-body-md text-on-surface-variant text-sm md:text-base leading-relaxed">
+          Desa Sumberagung memiliki berbagai UMKM yang bergerak di sektor pangan, kerajinan, hingga usaha pendukung budidaya ikan hias. Meskipun memiliki potensi yang besar, sebagian pelaku usaha masih menghadapi kendala dalam pemasaran digital, identitas produk, sistem pembayaran non-tunai, serta promosi yang mampu menjangkau pasar yang lebih luas. Program ini dirancang untuk memperkuat kapasitas UMKM melalui pemanfaatan teknologi digital, peningkatan kualitas branding, pendampingan pemasaran, serta penyusunan basis data UMKM yang lebih terstruktur.
+        </p>
+
+        <!-- Tujuan -->
+        <div class="space-y-3">
+          <h3 class="font-headline-md text-base text-primary font-bold">Tujuan Program:</h3>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs md:text-sm text-on-surface-variant list-disc pl-5">
+            <li>Meningkatkan daya saing UMKM lokal.</li>
+            <li>Mendorong adopsi teknologi digital dalam kegiatan usaha.</li>
+            <li>Memperkuat identitas & promosi produk lokal.</li>
+            <li>Mendukung perluasan akses pasar.</li>
+          </ul>
+        </div>
+
+        <!-- Ruang Lingkup -->
+        <div class="space-y-3">
+          <h3 class="font-headline-md text-base text-primary font-bold">Ruang Lingkup Kegiatan:</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 bg-surface-container-low rounded-lg border border-outline-variant/40 text-xs text-on-surface font-semibold">💳 Pendampingan QRIS</span>
+            <span class="px-3 py-1.5 bg-surface-container-low rounded-lg border border-outline-variant/40 text-xs text-on-surface font-semibold">📊 Pendataan UMKM</span>
+            <span class="px-3 py-1.5 bg-surface-container-low rounded-lg border border-outline-variant/40 text-xs text-on-surface font-semibold">📖 Katalog Produk</span>
+            <span class="px-3 py-1.5 bg-surface-container-low rounded-lg border border-outline-variant/40 text-xs text-on-surface font-semibold">🏷️ Branding Usaha</span>
+            <span class="px-3 py-1.5 bg-surface-container-low rounded-lg border border-outline-variant/40 text-xs text-on-surface font-semibold">📦 Pembuatan Label & Kemasan</span>
+            <span class="px-3 py-1.5 bg-surface-container-low rounded-lg border border-outline-variant/40 text-xs text-on-surface font-semibold">📈 Edukasi Pemasaran Digital</span>
+            <span class="px-3 py-1.5 bg-surface-container-low rounded-lg border border-outline-variant/40 text-xs text-on-surface font-semibold">🌐 Peluang Pasar Internasional</span>
+            <span class="px-3 py-1.5 bg-surface-container-low rounded-lg border border-outline-variant/40 text-xs text-on-surface font-semibold">💻 Dashboard Informasi</span>
+            <span class="px-3 py-1.5 bg-surface-container-low rounded-lg border border-outline-variant/40 text-xs text-on-surface font-semibold">🧼 Keamanan Pangan & Higiene</span>
+            <span class="px-3 py-1.5 bg-surface-container-low rounded-lg border border-outline-variant/40 text-xs text-on-surface font-semibold">👷 Keselamatan Kerja Produksi</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Luaran Box -->
+      <div class="lg:w-1/3 bg-primary/5 rounded-2xl border border-primary/20 p-6 flex flex-col justify-between">
+        <div>
+          <h3 class="font-headline-md text-base text-primary font-bold mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined">inventory_2</span>
+            Luaran Hasil Program
+          </h3>
+          <ul class="space-y-2 text-xs md:text-sm text-on-surface-variant font-semibold">
+            <li class="flex items-center gap-2">✅ QRIS Transaksi Non-Tunai</li>
+            <li class="flex items-center gap-2">✅ Dashboard Pemetaan UMKM</li>
+            <li class="flex items-center gap-2">✅ Buku Katalog UMKM Desa</li>
+            <li class="flex items-center gap-2">✅ Desain Label & Packaging</li>
+            <li class="flex items-center gap-2">✅ Modul Panduan Bisnis</li>
+            <li class="flex items-center gap-2">✅ Pamflet Media Promosi</li>
+          </ul>
+        </div>
+        <div class="mt-6 pt-4 border-t border-outline-variant/40">
+          <a href="{% url 'umkm_list' %}" class="w-full bg-primary text-white text-xs font-bold py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 hover:bg-primary-container transition-colors shadow-sm">
+            Buka Katalog UMKM Mitra
+            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Program 2: Desa Selaras -->
+  <section class="bg-surface rounded-3xl p-6 md:p-10 border border-outline-variant/60 shadow-sm" data-aos="fade-up">
+    <div class="flex flex-col lg:flex-row gap-8">
+      <div class="lg:w-2/3 space-y-6">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 bg-secondary/10 text-secondary rounded-xl flex items-center justify-center">
+            <span class="material-symbols-outlined text-2xl">eco</span>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-secondary uppercase tracking-wide">Program Fokus 2</span>
+            <h2 class="font-headline-md text-xl md:text-2xl text-on-surface font-bold">Program Desa Selaras</h2>
+          </div>
+        </div>
+        <p class="text-xs font-bold text-secondary italic uppercase tracking-wider -mt-3">
+          "Sinergi Edukasi dan Lingkungan untuk Anak Sehat serta Masyarakat Berdaya"
+        </p>
+        
+        <p class="font-body-md text-on-surface-variant text-sm md:text-base leading-relaxed">
+          Program Desa Selaras merupakan upaya pemberdayaan masyarakat yang berfokus pada peningkatan kualitas kesehatan, penguatan peran Posyandu, edukasi gizi, perilaku hidup bersih dan sehat (PHBS), serta peningkatan kepedulian terhadap lingkungan. Melalui pendekatan edukatif dan partisipatif, program ini diharapkan mampu mendorong terbentuknya masyarakat yang lebih sehat, peduli lingkungan, dan berdaya.
+        </p>
+
+        <!-- Tujuan -->
+        <div class="space-y-3">
+          <h3 class="font-headline-md text-base text-secondary font-bold">Tujuan Program:</h3>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs md:text-sm text-on-surface-variant list-disc pl-5">
+            <li>Mendukung upaya pencegahan stunting.</li>
+            <li>Meningkatkan pemahaman gizi seimbang.</li>
+            <li>Mengoptimalkan peran Posyandu desa.</li>
+            <li>Menumbuhkan budaya hidup bersih (PHBS).</li>
+            <li>Meningkatkan kepedulian sampah & lingkungan.</li>
+            <li>Mendorong literasi digital sehat pada anak.</li>
+          </ul>
+        </div>
+
+        <!-- Ruang Lingkup -->
+        <div class="space-y-3">
+          <h3 class="font-headline-md text-base text-secondary font-bold">Ruang Lingkup Kegiatan:</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 bg-surface-container-low rounded-lg border border-outline-variant/40 text-xs text-on-surface font-semibold">🩺 Penyuluhan Stunting</span>
+            <span class="px-3 py-1.5 bg-surface-container-low rounded-lg border border-outline-variant/40 text-xs text-on-surface font-semibold">🥦 Edukasi Gizi Keluarga</span>
+            <span class="px-3 py-1.5 bg-surface-container-low rounded-lg border border-outline-variant/40 text-xs text-on-surface font-semibold">👶 Pendampingan Posyandu Balita/Lansia</span>
+            <span class="px-3 py-1.5 bg-surface-container-low rounded-lg border border-outline-variant/40 text-xs text-on-surface font-semibold">🌽 Pemanfaatan Pangan Lokal</span>
+            <span class="px-3 py-1.5 bg-surface-container-low rounded-lg border border-outline-variant/40 text-xs text-on-surface font-semibold">🧼 Edukasi PHBS</span>
+            <span class="px-3 py-1.5 bg-surface-container-low rounded-lg border border-outline-variant/40 text-xs text-on-surface font-semibold">🗑️ Kelola Sampah Rumah Tangga</span>
+            <span class="px-3 py-1.5 bg-surface-container-low rounded-lg border border-outline-variant/40 text-xs text-on-surface font-semibold">🌳 Edukasi Lingkungan Hijau</span>
+            <span class="px-3 py-1.5 bg-surface-container-low rounded-lg border border-outline-variant/40 text-xs text-on-surface font-semibold">🎒 Literasi Digital & Internet Sehat</span>
+            <span class="px-3 py-1.5 bg-surface-container-low rounded-lg border border-outline-variant/40 text-xs text-on-surface font-semibold">🛡️ Pencegahan Hoaks & Cyberbullying</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Luaran Box -->
+      <div class="lg:w-1/3 bg-secondary/5 rounded-2xl border border-secondary/20 p-6 flex flex-col justify-between">
+        <div>
+          <h3 class="font-headline-md text-base text-secondary font-bold mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined">folder</span>
+            Luaran Hasil Program
+          </h3>
+          <ul class="space-y-2 text-xs md:text-sm text-on-surface-variant font-semibold">
+            <li class="flex items-center gap-2">✅ Modul Panduan Edukasi Kesehatan</li>
+            <li class="flex items-center gap-2">✅ Poster Kampanye Stunting & Gizi</li>
+            <li class="flex items-center gap-2">✅ Pamflet Cara PHBS Sehat</li>
+            <li class="flex items-center gap-2">✅ Media Pembelajaran Kreatif</li>
+            <li class="flex items-center gap-2">✅ Materi Internet Sehat Anak</li>
+            <li class="flex items-center gap-2">✅ Laporan Dokumentasi Kegiatan</li>
+          </ul>
+        </div>
+        <div class="mt-6 pt-4 border-t border-outline-variant/40">
+          <a href="{% url 'edukasi_list' %}" class="w-full bg-secondary text-white text-xs font-bold py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 hover:bg-secondary-container transition-colors shadow-sm">
+            Unduh Materi Edukasi & Modul
+            <span class="material-symbols-outlined text-sm">download</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Dampak yang Diharapkan -->
+  <section class="bg-surface rounded-3xl p-6 md:p-10 border border-outline-variant/60 shadow-sm" data-aos="fade-up">
+    <div class="flex items-center gap-3 mb-4 pb-4 border-b border-outline-variant/40">
+      <span class="material-symbols-outlined text-primary text-3xl">trending_up</span>
+      <h2 class="font-headline-md text-2xl text-primary font-bold">Dampak Program bagi Desa</h2>
+    </div>
+    <p class="font-body-md text-on-surface-variant text-sm md:text-base leading-relaxed">
+      Seluruh program dirancang tidak hanya sebagai rangkaian kegiatan selama masa pelaksanaan, tetapi juga sebagai fondasi bagi pengembangan Desa Sumberagung di masa mendatang. Melalui peningkatan kapasitas masyarakat, pemanfaatan teknologi digital, penguatan kelembagaan lokal, serta edukasi berkelanjutan, diharapkan masyarakat mampu mengembangkan potensi desa secara lebih mandiri, adaptif, dan berkelanjutan.
+    </p>
+  </section>
+
+  <!-- 7. Luaran Digital -->
+  <section class="bg-surface rounded-3xl p-6 md:p-10 border border-outline-variant/60 shadow-sm animate-scale-up" data-aos="fade-up">
+    <div class="mb-8">
+      <h2 class="font-headline-md text-2xl text-primary font-bold">Luaran yang Dihasilkan</h2>
+      <p class="text-xs text-on-surface-variant mt-1">Selain pendampingan di lapangan, dihasilkan berbagai media informasi pendukung yang dapat dimanfaatkan langsung oleh warga:</p>
+    </div>
+
+    <div class="overflow-x-auto rounded-2xl border border-outline-variant/60">
+      <table class="w-full text-left text-xs md:text-sm border-collapse">
+        <thead>
+          <tr class="bg-primary/10 text-primary font-bold border-b border-outline-variant/60">
+            <th class="p-4 border-r border-outline-variant/40 w-1/3">Media Luaran</th>
+            <th class="p-4">Deskripsi / Peruntukan</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-outline-variant/40 text-on-surface-variant">
+          <tr>
+            <td class="p-4 font-bold text-primary">Portal Jelajah Sumberagung</td>
+            <td class="p-4">Media informasi dan promosi potensi desa yang dapat terus dikembangkan setelah program berakhir.</td>
+          </tr>
+          <tr class="bg-surface-container-low">
+            <td class="p-4 font-bold text-primary">Dashboard UMKM</td>
+            <td class="p-4">Basis informasi UMKM hasil pendataan dan pendampingan sebagai referensi awal pengembangan usaha lokal.</td>
+          </tr>
+          <tr>
+            <td class="p-4 font-bold text-primary">Katalog UMKM</td>
+            <td class="p-4">Dokumentasi produk UMKM yang mengikuti kegiatan pendataan dan pendampingan.</td>
+          </tr>
+          <tr class="bg-surface-container-low">
+            <td class="p-4 font-bold text-primary">Video Profil Desa</td>
+            <td class="p-4">Media audiovisual yang memperkenalkan potensi dan karakter Desa Sumberagung.</td>
+          </tr>
+          <tr>
+            <td class="p-4 font-bold text-primary">Modul Edukasi</td>
+            <td class="p-4">Bahan pembelajaran untuk mendukung kegiatan penyuluhan masyarakat.</td>
+          </tr>
+          <tr class="bg-surface-container-low">
+            <td class="p-4 font-bold text-primary">Poster & Leaflet</td>
+            <td class="p-4">Media edukasi yang digunakan dalam berbagai program pemberdayaan.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+{% endblock %}
+

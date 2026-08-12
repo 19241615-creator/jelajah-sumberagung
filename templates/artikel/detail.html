@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ artikel.judul }} - Jelajah Sumberagung{% endblock %}
+{% block meta_description %}{{ artikel.ringkasan|truncatechars:150 }}{% endblock %}
+
+
+{% block content %}
+<main class="flex-grow py-8 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+  <!-- Breadcrumbs Nav -->
+  <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-on-surface-variant font-label-sm text-xs mb-8" data-aos="fade-up">
+    <a href="{% url 'home' %}" class="hover:text-primary transition-colors font-medium">Beranda</a>
+    <span class="material-symbols-outlined text-xs">chevron_right</span>
+    <a href="{% url 'artikel_list' %}" class="hover:text-primary transition-colors font-medium">Artikel</a>
+    <span class="material-symbols-outlined text-xs">chevron_right</span>
+    <span class="text-primary font-bold">{{ artikel.get_kategori_display }}</span>
+  </nav>
+
+  <article class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <!-- Article Main Content Column -->
+    <div class="lg:col-span-8 space-y-8" data-aos="fade-up">
+      <header class="space-y-4">
+        <div class="flex items-center space-x-3">
+          <span class="bg-primary/10 text-primary px-3 py-1 rounded-full font-label-sm text-xs font-bold uppercase tracking-wider">
+            {{ artikel.get_kategori_display }}
+          </span>
+          <span class="text-on-surface-variant font-label-sm text-xs font-semibold">
+            {{ artikel.created_at|date:"d F Y" }}
+          </span>
+        </div>
+
+        <h1 class="font-display-lg text-2xl md:text-4xl text-on-surface font-bold leading-tight">
+          {{ artikel.judul }}
+        </h1>
+
+        <div class="flex items-center space-x-2 text-on-surface-variant text-xs font-medium border-b border-outline-variant/40 pb-4">
+          <span class="material-symbols-outlined text-base">edit</span>
+          <span>Oleh: <strong>{{ artikel.penulis }}</strong></span>
+        </div>
+      </header>
+
+      <!-- Hero Header Image -->
+      {% if artikel.gambar_header %}
+      <figure class="w-full h-[320px] md:h-[450px] rounded-3xl overflow-hidden shadow-sm border border-outline-variant/40">
+        <img src="{{ artikel.gambar_header.url }}" alt="{{ artikel.judul }}" class="w-full h-full object-cover">
+      </figure>
+      {% endif %}
+
+      <!-- Article Body Content -->
+      <div class="prose prose-lg max-w-none text-on-surface-variant font-body-lg text-sm md:text-base leading-relaxed space-y-6">
+        <p class="text-base md:text-lg font-semibold text-on-surface leading-relaxed">
+          {{ artikel.ringkasan }}
+        </p>
+
+        <!-- Full HTML / Text Body -->
+        <div class="text-on-surface-variant space-y-4 leading-relaxed">
+          {{ artikel.konten|linebreaks }}
+        </div>
+
+        <!-- Highlight Quote / Callout Box -->
+        <div class="my-8 p-6 md:p-8 bg-surface-container-low border-l-4 border-primary rounded-r-2xl shadow-sm">
+          <h3 class="font-headline-md text-base font-bold text-primary mb-2 flex items-center gap-2">
+            <span class="material-symbols-outlined text-xl">eco</span>
+            Pemberdayaan Berkelanjutan Sumberagung
+          </h3>
+          <p class="font-body-md text-xs md:text-sm text-on-surface-variant leading-relaxed">
+            Inisiatif dan partisipasi masyarakat Desa Sumberagung merupakan fondasi utama dalam menciptakan lingkungan yang mandiri, sejahtera, dan berbudaya secara berkelanjutan.
+          </p>
+        </div>
+
+        {% if artikel.foto_galeri_1 or artikel.foto_galeri_2 %}
+        <!-- Galeri Foto Artikel -->
+        <div class="mt-8 space-y-4">
+          <h3 class="font-headline-md text-lg font-bold text-on-surface flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">photo_library</span>
+            Galeri Foto Kegiatan
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {% if artikel.foto_galeri_1 %}
+            <div class="h-64 rounded-2xl overflow-hidden shadow-sm border border-outline-variant/40">
+              <img src="{{ artikel.foto_galeri_1.url }}" alt="Galeri {{ artikel.judul }}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+            </div>
+            {% endif %}
+
+            {% if artikel.foto_galeri_2 %}
+            <div class="h-64 rounded-2xl overflow-hidden shadow-sm border border-outline-variant/40">
+              <img src="{{ artikel.foto_galeri_2.url }}" alt="Galeri {{ artikel.judul }}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+            </div>
+            {% endif %}
+          </div>
+        </div>
+        {% endif %}
+      </div>
+
+
+      <!-- Back to List Button -->
+      <div class="pt-6 border-t border-outline-variant/40">
+        <a href="{% url 'artikel_list' %}" class="inline-flex items-center justify-center px-6 py-3 border-2 border-primary text-primary rounded-xl font-label-md text-xs font-bold hover:bg-primary/5 transition-colors group">
+          <span class="material-symbols-outlined text-base mr-2 group-hover:-translate-x-1 transition-transform">arrow_back</span>
+          Kembali ke Daftar Artikel
+        </a>
+      </div>
+    </div>
+
+    <!-- Sidebar / Related Articles -->
+    <aside class="lg:col-span-4 space-y-6">
+      <div class="sticky top-[100px] space-y-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="bg-surface rounded-3xl p-6 border border-outline-variant/60 shadow-sm">
+          <h3 class="font-headline-md text-base font-bold text-on-surface border-b border-outline-variant/40 pb-3 mb-4">
+            Artikel Terkait Lainnya
+          </h3>
+
+          <div class="space-y-4">
+            {% for rel in related_artikels %}
+            <a href="{% url 'artikel_detail' rel.slug %}" class="group block">
+              <div class="flex gap-3 items-center">
+                <div class="w-20 h-20 rounded-xl overflow-hidden bg-surface-container shrink-0 border border-outline-variant/40">
+                  {% if rel.gambar_header %}
+                    <img src="{{ rel.gambar_header.url }}" alt="{{ rel.judul }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                  {% else %}
+                    <div class="w-full h-full flex items-center justify-center bg-primary/10 text-primary">
+                      <span class="material-symbols-outlined text-2xl">newspaper</span>
+                    </div>
+                  {% endif %}
+                </div>
+                <div class="flex flex-col justify-center space-y-1">
+                  <span class="text-secondary font-semibold text-[11px] uppercase tracking-wider">
+                    {{ rel.get_kategori_display }}
+                  </span>
+                  <h4 class="font-label-md text-xs font-bold text-on-surface group-hover:text-primary transition-colors line-clamp-2 leading-snug">
+                    {{ rel.judul }}
+                  </h4>
+                </div>
+              </div>
+            </a>
+            {% empty %}
+            <p class="text-xs text-on-surface-variant font-medium">[BELUM ADA ARTIKEL TERKAIT]</p>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </aside>
+  </article>
+</main>
+{% endblock %}

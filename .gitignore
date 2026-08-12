@@ -1,0 +1,11 @@
+# Python / Django gitignore
+*.pyc
+__pycache__/
+# *.sqlite3
+# db.sqlite3
+.env
+.env.local
+# media/
+*.log
+.vscode/
+.idea/

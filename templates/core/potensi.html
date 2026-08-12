@@ -1,0 +1,213 @@
+{% extends 'base.html' %}
+
+{% block title %}Potensi Desa Sumberagung{% endblock %}
+{% block meta_description %}Mengenal potensi pertanian, peternakan, budaya, dan UMKM Desa Sumberagung.{% endblock %}
+
+
+{% block content %}
+<!-- Hero Section -->
+<header class="relative w-full min-h-[50vh] md:min-h-[60vh] flex items-center justify-center overflow-hidden mb-12">
+  <div class="absolute inset-0 w-full h-full">
+    <div class="bg-cover bg-center w-full h-full absolute inset-0 z-0" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAFwJgpOzUbGPJe00FCcQIyS5gtQAlJsuCMpgeo2GJP34zsHPq6XQFYjpkrwdiWpRiHJOtH8RpLSi9jDxkCYlqR9z_9gGBDE5XNh6T7dFZD-aFkz_-UQDLtnCOr-NBbivOuGEUlWO9eIXYISEe6bYQOqPpb0fb4llp4HTKwX2hkaza1XbDYAtMlWhF_9KW9uojrXPejV6iWDKOzVSctBPE2VXgSzP5Lgf01A6RRsrU11-vJGgkZwUmD')"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-surface z-10"></div>
+  </div>
+  
+  <div class="relative z-20 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center py-16">
+    <span data-aos="zoom-in" class="inline-block px-4 py-1.5 rounded-full bg-primary-container/30 text-white backdrop-blur-md font-label-md text-xs font-semibold mb-6 shadow-sm border border-white/20">
+      Kekayaan Alam & Tradisi
+    </span>
+    <h1 data-aos="fade-up" data-aos-delay="100" class="font-display-lg text-3xl md:text-5xl text-white font-bold mb-6 md:w-3/4 mx-auto drop-shadow-md">
+      Potensi & Kekayaan <br/><span class="text-primary-fixed">Desa Sumberagung</span>
+    </h1>
+    <p data-aos="fade-up" data-aos-delay="200" class="font-body-lg text-body-lg text-white/90 md:w-2/3 mx-auto leading-relaxed">
+      Membangun masa depan yang berkelanjutan melalui sinergi antara kesuburan tanah agraris, produktivitas peternakan, dan warisan budaya gotong royong yang mengakar kuat.
+    </p>
+  </div>
+</header>
+
+<!-- Pertanian (Agriculture) Section - Bento Grid -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-section-gap">
+  <div class="text-center mb-12" data-aos="fade-up">
+    <span class="text-xs font-bold text-primary uppercase tracking-wider">Sektor Utama</span>
+    <h2 class="font-headline-lg text-2xl md:text-4xl text-on-surface font-bold mt-1 mb-4">Urat Nadi Pertanian</h2>
+    <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
+      Didukung oleh infrastruktur Jalan Usaha Tani yang memadai dan letak strategis hanya 1.4 km dari ibu kota Kecamatan Weleri, mempercepat distribusi hasil bumi unggulan.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <!-- Featured Crop -->
+    <div class="md:col-span-2 rounded-3xl overflow-hidden shadow-sm group relative h-80 border border-outline-variant/50" data-aos="fade-right">
+      <div class="bg-cover bg-center w-full h-full absolute inset-0 transition-transform duration-700 group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDsuCvGEq6MrEF2k30wLkQARDEognQpSdeUl20dAR2eVsx9gqlrDupGCTPzN-qZZnEaSe1c_dkua_TIYkLbDrs4bxR0GdeJ0Au2qh-MrSq9b5LYAJJEWLVoiC7HW4oj7BZnc7PzAzNkUmaVL5iqqfYUcf_NWFwJW4ZmtCqWePWHAUOJVCnDP84QDItbDwExrOuIoPzonYEDWhvm2kR724wgos19jsrXU_odcuXs3ZHe0vRGsbKPjCOu')"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+      <div class="absolute bottom-0 left-0 p-6 md:p-8 text-white">
+        <span class="inline-block px-3 py-1 rounded-full bg-primary/40 backdrop-blur-md text-white font-label-sm text-xs mb-2 font-bold">Komoditas Utama</span>
+        <h3 class="font-headline-md text-2xl font-bold">Tembakau & Padi Premium</h3>
+        <p class="font-body-md text-sm text-white/90 mt-1 leading-relaxed">Tulang punggung ekonomi agraris Sumberagung, dibudidayakan secara turun-temurun oleh petani lokal.</p>
+      </div>
+    </div>
+
+    <!-- Supporting Infrastructure -->
+    <div class="bg-surface rounded-3xl p-6 md:p-8 shadow-sm flex flex-col justify-center border border-outline-variant/60" data-aos="fade-left">
+      <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-4 shrink-0">
+        <span class="material-symbols-outlined text-3xl">route</span>
+      </div>
+      <h3 class="font-headline-md text-xl text-on-surface font-bold mb-2">Jalan Usaha Tani</h3>
+      <p class="font-body-md text-sm text-on-surface-variant leading-relaxed">
+        Akses mulus menghubungkan lahan pertanian produktif langsung ke pusat pasar kecamatan Weleri, memangkas biaya logistik distribusi.
+      </p>
+    </div>
+
+    <!-- Other Crops List -->
+    <div class="md:col-span-3 bg-surface-container-low rounded-3xl p-8 shadow-sm border border-outline-variant/40 mt-2" data-aos="fade-up">
+      <h4 class="font-label-md text-xs text-primary font-bold uppercase tracking-wider mb-6 text-center">Diversifikasi Hasil Bumi & Pangan Lokal</h4>
+      <div class="flex flex-wrap justify-center gap-3">
+        <span class="px-5 py-2.5 bg-surface rounded-full text-on-surface font-label-md text-xs font-semibold border border-outline-variant/60 shadow-sm hover:border-primary transition-colors">🌾 Padi Sawah</span>
+        <span class="px-5 py-2.5 bg-surface rounded-full text-on-surface font-label-md text-xs font-semibold border border-outline-variant/60 shadow-sm hover:border-primary transition-colors">🍃 Tembakau</span>
+        <span class="px-5 py-2.5 bg-surface rounded-full text-on-surface font-label-md text-xs font-semibold border border-outline-variant/60 shadow-sm hover:border-primary transition-colors">🌽 Jagung</span>
+        <span class="px-5 py-2.5 bg-surface rounded-full text-on-surface font-label-md text-xs font-semibold border border-outline-variant/60 shadow-sm hover:border-primary transition-colors">🌶️ Cabai</span>
+        <span class="px-5 py-2.5 bg-surface rounded-full text-on-surface font-label-md text-xs font-semibold border border-outline-variant/60 shadow-sm hover:border-primary transition-colors">🥔 Singkong</span>
+        <span class="px-5 py-2.5 bg-surface rounded-full text-on-surface font-label-md text-xs font-semibold border border-outline-variant/60 shadow-sm hover:border-primary transition-colors">🍠 Ubi Kayu</span>
+        <span class="px-5 py-2.5 bg-surface rounded-full text-on-surface font-label-md text-xs font-semibold border border-outline-variant/60 shadow-sm hover:border-primary transition-colors">🫘 Kacang Hijau</span>
+        <span class="px-5 py-2.5 bg-surface rounded-full text-on-surface font-label-md text-xs font-semibold border border-outline-variant/60 shadow-sm hover:border-primary transition-colors">🫛 Kedelai</span>
+        <span class="px-5 py-2.5 bg-surface rounded-full text-on-surface font-label-md text-xs font-semibold border border-outline-variant/60 shadow-sm hover:border-primary transition-colors">🥬 Sayur-Mayur</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Peternakan (Livestock) Section - Asymmetric Layout -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-section-gap">
+  <div class="flex flex-col md:flex-row gap-10 items-center">
+    <div class="w-full md:w-1/2 order-2 md:order-1 space-y-6" data-aos="fade-right">
+      <div>
+        <span class="text-xs font-bold text-primary uppercase tracking-wider">Ekosistem Berkelanjutan</span>
+        <h2 class="font-headline-lg text-2xl md:text-4xl text-on-surface font-bold mt-1 mb-2">Integrasi Pertanian & Peternakan</h2>
+        <div class="w-16 h-1 bg-secondary rounded-full"></div>
+      </div>
+      <p class="font-body-md text-sm text-on-surface-variant leading-relaxed">
+        Sektor peternakan di Sumberagung merupakan ekosistem terintegrasi secara alami. Lahan pertanian yang subur menyediakan pakan hijauan melimpah, sementara pupuk organik ternak mendukung kesuburan tanah.
+      </p>
+      
+      <div class="space-y-4 pt-2">
+        <!-- Category 1 -->
+        <div class="flex items-start gap-4 p-4 rounded-2xl bg-surface border border-outline-variant/40">
+          <div class="w-12 h-12 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-2xl">egg</span>
+          </div>
+          <div>
+            <h4 class="font-headline-md text-base font-bold text-on-surface">Unggas & Peternakan Kecil</h4>
+            <p class="font-body-md text-xs text-on-surface-variant mt-1 leading-relaxed">Budidaya ayam kampung, bebek peking, dan puyuh yang menyuplai kebutuhan pangan warga lokal.</p>
+          </div>
+        </div>
+
+        <!-- Category 2 -->
+        <div class="flex items-start gap-4 p-4 rounded-2xl bg-surface border border-outline-variant/40">
+          <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-2xl">pets</span>
+          </div>
+          <div>
+            <h4 class="font-headline-md text-base font-bold text-on-surface">Ruminansia & Sapi Potong</h4>
+            <p class="font-body-md text-xs text-on-surface-variant mt-1 leading-relaxed">Penggemukan sapi potong dan ternak kambing mandiri warga di dusun-dusun Desa Sumberagung.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="w-full md:w-1/2 order-1 md:order-2" data-aos="fade-left">
+      <div class="relative rounded-3xl overflow-hidden shadow-sm h-[380px] border border-outline-variant/60">
+        <img class="bg-cover bg-center w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaSsMVp8tz5tNgsytffwfMJjOM8GcIScLhf5CKtFyi8vShIxZTMUMBreKmXoNf7VT89ACs35Dajx7-kRATLqnIglqrL7Pf0N9cSDmb2onP2r_DNaqNgmnztdH6oA0PSBKP7hNuiEqoJxAwXIeWQmlDqdaxzvo46gXl75zMu2pesFi-CHoNMPhv97WXPKlIeagXezZtrIP7sMza7YVoCpIcnbSYsxHZZB0BkMcIgxSVsz8GXwitK_1K" alt="Peternakan Mandiri Desa Sumberagung">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Potensi Budaya (Culture) Section -->
+<section class="bg-surface-container-low py-16 mb-section-gap relative overflow-hidden rounded-3xl max-w-container-max mx-auto border border-outline-variant/40" data-aos="fade-up">
+  <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
+    <div class="text-center mb-12">
+      <span class="text-xs font-bold text-primary uppercase tracking-wider">Warisan Leluhur</span>
+      <h2 class="font-headline-lg text-2xl md:text-4xl text-on-surface font-bold mt-1 mb-3">Napas Budaya & Tradisi</h2>
+      <p class="font-body-md text-sm text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
+        Jiwa Desa Sumberagung berakar pada pelestarian nilai-nilai kearifan lokal, kesenian tradisional, dan kebersamaan gotong royong.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Card 1 -->
+      <div class="bg-surface p-8 rounded-2xl flex flex-col items-center text-center shadow-sm border border-outline-variant/60 hover:-translate-y-1 transition-all">
+        <div class="w-16 h-16 rounded-2xl bg-secondary/10 text-secondary flex items-center justify-center mb-6">
+          <span class="material-symbols-outlined text-3xl">theater_comedy</span>
+        </div>
+        <h3 class="font-headline-md text-lg font-bold text-on-surface mb-2">Seni Barongan</h3>
+        <p class="font-body-md text-xs text-on-surface-variant leading-relaxed">
+          Kesenian tradisional Singo Barong yang dinamis, dilestarikan warga sebagai identitas kebudayaan desa yang membanggakan.
+        </p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="bg-surface p-8 rounded-2xl flex flex-col items-center text-center shadow-sm border border-outline-variant/60 hover:-translate-y-1 transition-all">
+        <div class="w-16 h-16 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-6">
+          <span class="material-symbols-outlined text-3xl">handshake</span>
+        </div>
+        <h3 class="font-headline-md text-lg font-bold text-on-surface mb-2">Gotong Royong</h3>
+        <p class="font-body-md text-xs text-on-surface-variant leading-relaxed">
+          Tradisi kebersamaan yang melekat erat dalam kerja bakti irigasi, pembangunan infrastruktur, maupun hajatan warga desa.
+        </p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="bg-surface p-8 rounded-2xl flex flex-col items-center text-center shadow-sm border border-outline-variant/60 hover:-translate-y-1 transition-all">
+        <div class="w-16 h-16 rounded-2xl bg-secondary-container/10 text-secondary flex items-center justify-center mb-6">
+          <span class="material-symbols-outlined text-3xl">history_edu</span>
+        </div>
+        <h3 class="font-headline-md text-lg font-bold text-on-surface mb-2">Jejak Historis Dusun</h3>
+        <p class="font-body-md text-xs text-on-surface-variant leading-relaxed">
+          Menelusuri latar peradaban desa melalui sejarah perkampungan tua seperti Dukuh Kemiri, Bojong, dan dusun-dusun desa.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Dynamic Potensi DB List -->
+{% if potensi_list %}
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-section-gap" data-aos="fade-up">
+  <div class="text-center mb-8">
+    <h3 class="font-headline-md text-xl font-bold text-primary">Potensi Lainnya Hasil Pendataan</h3>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    {% for item in potensi_list %}
+    <div class="bg-surface p-6 rounded-2xl border border-outline-variant/60 flex items-start gap-4">
+      <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-2xl">{{ item.icon_name }}</span>
+      </div>
+      <div>
+        <span class="text-[11px] font-bold text-secondary uppercase">{{ item.get_kategori_display }}</span>
+        <h4 class="font-bold text-base text-on-surface mt-0.5 mb-1">{{ item.judul }}</h4>
+        <p class="text-xs text-on-surface-variant leading-relaxed">{{ item.ringkasan }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- UMKM Call to Action Section -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-16" data-aos="fade-up">
+  <div class="bg-primary rounded-3xl p-8 md:p-14 flex flex-col md:flex-row items-center justify-between shadow-md relative overflow-hidden">
+    <div class="relative z-10 md:w-2/3 text-center md:text-left mb-6 md:mb-0">
+      <h2 class="font-headline-lg text-2xl md:text-3xl text-on-primary font-bold mb-3">Dukung UMKM & Karya Warga Lokal</h2>
+      <p class="font-body-lg text-sm text-on-primary/90 leading-relaxed">
+        Sinergi antara hasil bumi melimpah dan kreativitas warga melahirkan produk UMKM unggulan. Dukung perekonomian lokal Desa Sumberagung.
+      </p>
+    </div>
+    <div class="relative z-10 md:w-1/3 flex justify-center md:justify-end">
+      <a class="inline-flex items-center gap-2 bg-white text-primary px-8 py-4 rounded-full font-label-md text-sm font-bold hover:bg-surface-container-low transition-all shadow-md hover:scale-105" href="{% url 'umkm_list' %}">
+        <span>Lihat Katalog UMKM</span>
+        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

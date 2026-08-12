@@ -1,0 +1,438 @@
+{% extends 'base.html' %}
+
+{% block title %}Jelajah Sumberagung - Mengenal Potensi Desa Sumberagung{% endblock %}
+{% block meta_description %}Portal informasi Desa Sumberagung yang menyajikan profil, potensi, UMKM, budaya, dan pemberdayaan masyarakat.{% endblock %}
+
+
+{% block content %}
+<!-- 1. Hero Section -->
+<header class="relative min-h-[750px] md:min-h-[850px] flex items-center justify-center overflow-hidden">
+  <!-- Background Image & Gradient Overlay -->
+  <div class="absolute inset-0 z-0">
+    <div class="bg-cover bg-center w-full h-full absolute inset-0" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAFwJgpOzUbGPJe00FCcQIyS5gtQAlJsuCMpgeo2GJP34zsHPq6XQFYjpkrwdiWpRiHJOtH8RpLSi9jDxkCYlqR9z_9gGBDE5XNh6T7dFZD-aFkz_-UQDLtnCOr-NBbivOuGEUlWO9eIXYISEe6bYQOqPpb0fb4llp4HTKwX2hkaza1XbDYAtMlWhF_9KW9uojrXPejV6iWDKOzVSctBPE2VXgSzP5Lgf01A6RRsrU11-vJGgkZwUmD')"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/55 to-surface z-10"></div>
+  </div>
+  
+  <div class="relative z-20 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center flex flex-col items-center py-20">
+    <!-- Badge -->
+    <span data-aos="zoom-in" data-aos-duration="600" class="bg-primary-container/30 text-white border border-white/20 font-label-md text-xs md:text-sm px-4 py-1.5 rounded-full mb-6 backdrop-blur-md shadow-sm font-bold tracking-wide uppercase">
+      Portal Informasi & Potensi Desa
+    </span>
+
+    <!-- Judul (Hero Title) -->
+    <h1 data-aos="fade-up" data-aos-duration="800" data-aos-delay="100" class="font-display-lg text-3xl md:text-5xl lg:text-6xl text-white mb-4 max-w-4xl drop-shadow-md font-bold leading-tight">
+      Selamat Datang di <span class="text-primary-fixed">Jelajah Sumberagung</span>
+    </h1>
+
+    <!-- Tagline -->
+    <h2 data-aos="fade-up" data-aos-duration="800" data-aos-delay="150" class="font-headline-lg text-lg md:text-2xl text-white/95 font-semibold mb-6 max-w-3xl">
+      Menjelajahi Potensi, Budaya, dan Kehidupan Desa Sumberagung
+    </h2>
+
+    <!-- Hero Description -->
+    <p data-aos="fade-up" data-aos-duration="800" data-aos-delay="200" class="font-body-lg text-sm md:text-base text-white/85 max-w-3xl mx-auto mb-10 leading-relaxed">
+      Jelajah Sumberagung merupakan portal informasi yang menghadirkan berbagai potensi, kekayaan budaya, UMKM, serta kehidupan masyarakat Desa Sumberagung. Melalui website ini, pengunjung dapat mengenal lebih dekat karakter desa, menjelajahi potensi lokal, serta melihat berbagai upaya pemberdayaan masyarakat yang telah dan terus dikembangkan.
+    </p>
+
+    <!-- Tombol CTA -->
+    <div data-aos="zoom-in" data-aos-duration="800" data-aos-delay="300" class="flex flex-col sm:flex-row gap-4 justify-center w-full sm:w-auto">
+      <!-- Primary CTA -->
+      <a class="bg-primary text-white font-label-md text-sm font-bold px-8 py-4 rounded-full hover:bg-primary-container hover:shadow-xl hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2 min-h-[48px] shadow-md border border-white/20" href="#tentang-singkat">
+        Jelajahi Desa
+        <span class="material-symbols-outlined text-lg">explore</span>
+      </a>
+
+      <!-- Secondary CTA -->
+      <a class="bg-white/10 backdrop-blur-md border border-white/30 text-white font-label-md text-sm font-semibold px-8 py-4 rounded-full hover:bg-white/20 hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2 min-h-[48px]" href="{% url 'potensi' %}">
+        Lihat Potensi Desa
+        <span class="material-symbols-outlined text-lg">visibility</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="explore">
+  <!-- 2. Tentang Singkat Desa -->
+  <section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto overflow-hidden" id="tentang-singkat">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6" data-aos="fade-right" data-aos-duration="800">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-primary/10 text-primary font-label-sm text-xs font-bold uppercase tracking-wider">
+          Profil Singkat
+        </span>
+        <h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary font-bold">
+          Sekilas Tentang Desa Sumberagung
+        </h2>
+        <div class="space-y-4 font-body-md text-on-surface-variant leading-relaxed text-sm md:text-base">
+          <p>
+            Desa Sumberagung merupakan salah satu desa yang berada di Kecamatan Weleri, Kabupaten Kendal, Provinsi Jawa Tengah. Desa ini memiliki karakter wilayah yang didukung oleh sektor pertanian, peternakan, serta berbagai usaha mikro, kecil, dan menengah (UMKM) yang menjadi bagian penting dalam kehidupan masyarakat.
+          </p>
+          <p>
+            Dengan semangat gotong royong yang masih terjaga, masyarakat Desa Sumberagung terus berupaya mengembangkan potensi lokal melalui berbagai kegiatan ekonomi, sosial, dan budaya. Beragam komoditas pertanian, peternakan, serta kreativitas masyarakat menjadi modal penting dalam mendukung pembangunan desa yang berkelanjutan.
+          </p>
+          <p>
+            Melalui Jelajah Sumberagung, kami mengajak masyarakat luas untuk mengenal lebih dekat desa ini—mulai dari profil, potensi unggulan, hingga berbagai kisah inspiratif yang tumbuh bersama masyarakat.
+          </p>
+        </div>
+        <div>
+          <a class="bg-primary text-white font-label-md text-sm font-bold px-7 py-3.5 rounded-full hover:bg-primary-container hover:shadow-lg transition-all duration-300 inline-flex items-center gap-2" href="{% url 'profil' %}">
+            Selengkapnya Tentang Desa
+            <span class="material-symbols-outlined text-lg">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Card Highlights & Visual Frame -->
+      <div class="lg:col-span-5 space-y-4" data-aos="fade-left" data-aos-duration="800">
+        <div class="relative rounded-3xl overflow-hidden aspect-[4/3] shadow-xl border border-outline-variant">
+          <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFwJgpOzUbGPJe00FCcQIyS5gtQAlJsuCMpgeo2GJP34zsHPq6XQFYjpkrwdiWpRiHJOtH8RpLSi9jDxkCYlqR9z_9gGBDE5XNh6T7dFZD-aFkz_-UQDLtnCOr-NBbivOuGEUlWO9eIXYISEe6bYQOqPpb0fb4llp4HTKwX2hkaza1XbDYAtMlWhF_9KW9uojrXPejV6iWDKOzVSctBPE2VXgSzP5Lgf01A6RRsrU11-vJGgkZwUmD" alt="Suasana Desa Sumberagung">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-6 text-white">
+            <div>
+              <p class="font-bold text-lg">Desa Sumberagung</p>
+              <p class="text-xs text-white/80">Kec. Weleri, Kab. Kendal, Jawa Tengah</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Statistik Singkat (Desa dalam Sekilas Angka) -->
+  <section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto bg-surface-container-low rounded-3xl my-6 overflow-hidden" data-aos="fade-up">
+    <div class="text-center mb-10 max-w-3xl mx-auto">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-primary/10 text-primary font-label-sm text-xs font-bold uppercase tracking-wider mb-2">
+        Data & Demografi
+      </span>
+      <h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary font-bold mb-3">
+        Desa dalam Sekilas Angka
+      </h2>
+      <p class="text-on-surface-variant font-body-md text-sm md:text-base leading-relaxed">
+        Berikut merupakan gambaran singkat mengenai Desa Sumberagung. Informasi ini memberikan pengenalan awal mengenai kondisi umum dan potensi desa.
+      </p>
+    </div>
+
+    <!-- Cards Stats Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="flex flex-col items-center text-center p-6 bg-surface rounded-2xl border border-outline-variant/60 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+        <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-3">
+          <span class="material-symbols-outlined text-3xl">map</span>
+        </div>
+        <span class="font-display-lg text-3xl font-bold text-primary mb-1">4 Dusun</span>
+        <span class="font-headline-md text-sm font-semibold text-on-surface mb-1">Wilayah Administrasi</span>
+        <p class="text-xs text-on-surface-variant leading-relaxed">Dusun Bojong, Krajan, Kemiri, & Karangdowo</p>
+      </div>
+
+      <div class="flex flex-col items-center text-center p-6 bg-surface rounded-2xl border border-outline-variant/60 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+        <div class="w-14 h-14 rounded-2xl bg-secondary-container/20 flex items-center justify-center text-secondary mb-3">
+          <span class="material-symbols-outlined text-3xl">groups</span>
+        </div>
+        <span class="font-display-lg text-3xl font-bold text-secondary mb-1">4.065 Jiwa</span>
+        <span class="font-headline-md text-sm font-semibold text-on-surface mb-1">Jumlah Penduduk</span>
+        <p class="text-xs text-on-surface-variant leading-relaxed">Masyarakat ramah bercorak agraris & produktif</p>
+      </div>
+
+      <div class="flex flex-col items-center text-center p-6 bg-surface rounded-2xl border border-outline-variant/60 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+        <div class="w-14 h-14 rounded-2xl bg-tertiary-container/20 flex items-center justify-center text-tertiary mb-3">
+          <span class="material-symbols-outlined text-3xl">storefront</span>
+        </div>
+        <span class="font-display-lg text-3xl font-bold text-tertiary mb-1">15+ UMKM</span>
+        <span class="font-headline-md text-sm font-semibold text-on-surface mb-1">Mitra Pendampingan</span>
+        <p class="text-xs text-on-surface-variant leading-relaxed">Usaha lokal berkembang & bernilai ekonomi</p>
+      </div>
+
+      <div class="flex flex-col items-center text-center p-6 bg-surface rounded-2xl border border-outline-variant/60 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+        <div class="w-14 h-14 rounded-2xl bg-primary-container/20 flex items-center justify-center text-primary mb-3">
+          <span class="material-symbols-outlined text-3xl">handshake</span>
+        </div>
+        <span class="font-display-lg text-3xl font-bold text-primary mb-1">100%</span>
+        <span class="font-headline-md text-sm font-semibold text-on-surface mb-1">Gotong Royong</span>
+        <p class="text-xs text-on-surface-variant leading-relaxed">Tradisi kebersamaan yang terus dijaga</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Potensi Desa -->
+  <section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto overflow-hidden" id="potensi" data-aos="fade-up">
+    <div class="text-center mb-12 max-w-3xl mx-auto">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-primary/10 text-primary font-label-sm text-xs font-bold uppercase tracking-wider mb-2">
+        Kekayaan Lokal
+      </span>
+      <h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-4 font-bold">
+        Potensi Unggulan Desa
+      </h2>
+      <p class="text-on-surface-variant font-body-md text-sm md:text-base leading-relaxed">
+        Desa Sumberagung memiliki beragam potensi yang berkembang dari sumber daya alam, keterampilan masyarakat, serta budaya lokal. Sektor pertanian, peternakan, UMKM, dan budaya menjadi kekuatan utama yang mendukung perkembangan desa sekaligus menjadi identitas yang patut dikenalkan kepada masyarakat luas.
+      </p>
+    </div>
+
+    <!-- 4 Potensi Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+      <!-- Pertanian -->
+      <div class="bg-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group flex flex-col border border-outline-variant/60">
+        <div class="h-48 overflow-hidden relative bg-surface-container-low">
+          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="/media/potensi/pertanian.jpg" alt="Potensi Pertanian" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+          <span class="absolute bottom-3 left-3 bg-primary text-white font-label-sm text-[11px] font-bold px-3 py-1 rounded-full">Pertanian</span>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <h3 class="font-headline-md text-lg text-on-surface font-bold mb-2">Potensi Pertanian</h3>
+          <p class="text-on-surface-variant text-xs md:text-sm leading-relaxed flex-grow">
+            Pertanian merupakan salah satu sektor utama yang menopang kehidupan masyarakat Desa Sumberagung. Berbagai komoditas pangan, hortikultura, dan buah-buahan dibudidayakan oleh masyarakat sebagai sumber penghidupan sekaligus potensi ekonomi desa.
+          </p>
+        </div>
+      </div>
+
+      <!-- Peternakan -->
+      <div class="bg-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group flex flex-col border border-outline-variant/60">
+        <div class="h-48 overflow-hidden relative bg-surface-container-low">
+          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="/media/potensi/peternakan.png" alt="Potensi Peternakan" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+          <span class="absolute bottom-3 left-3 bg-primary text-white font-label-sm text-[11px] font-bold px-3 py-1 rounded-full">Peternakan</span>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <h3 class="font-headline-md text-lg text-on-surface font-bold mb-2">Potensi Peternakan</h3>
+          <p class="text-on-surface-variant text-xs md:text-sm leading-relaxed flex-grow">
+            Selain pertanian, masyarakat juga mengembangkan sektor peternakan sebagai usaha pendukung yang memberikan nilai ekonomi tambahan. Berbagai jenis ternak dipelihara secara mandiri maupun dalam skala rumah tangga.
+          </p>
+        </div>
+      </div>
+
+      <!-- UMKM -->
+      <div class="bg-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group flex flex-col border border-outline-variant/60">
+        <div class="h-48 overflow-hidden relative bg-surface-container-low">
+          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="/media/potensi/umkm.jpg" alt="Potensi UMKM" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+          <span class="absolute bottom-3 left-3 bg-primary text-white font-label-sm text-[11px] font-bold px-3 py-1 rounded-full">UMKM & Kriya</span>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <h3 class="font-headline-md text-lg text-on-surface font-bold mb-2">Potensi UMKM</h3>
+          <p class="text-on-surface-variant text-xs md:text-sm leading-relaxed flex-grow">
+            Beragam UMKM di Desa Sumberagung menunjukkan kreativitas masyarakat dalam menghasilkan produk yang bernilai ekonomi. Melalui inovasi produk dan pendampingan, UMKM diharapkan mampu meningkatkan daya saing sekaligus memperluas jangkauan pemasaran.
+          </p>
+        </div>
+      </div>
+
+      <!-- Budaya -->
+      <div class="bg-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group flex flex-col border border-outline-variant/60">
+        <div class="h-48 overflow-hidden relative bg-surface-container-low">
+          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="/media/potensi/budaya.png" alt="Potensi Budaya" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+          <span class="absolute bottom-3 left-3 bg-primary text-white font-label-sm text-[11px] font-bold px-3 py-1 rounded-full">Budaya & Tradisi</span>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <h3 class="font-headline-md text-lg text-on-surface font-bold mb-2">Potensi Budaya</h3>
+          <p class="text-on-surface-variant text-xs md:text-sm leading-relaxed flex-grow">
+            Kehidupan masyarakat Desa Sumberagung tidak hanya ditopang oleh aktivitas ekonomi, tetapi juga diperkaya oleh nilai budaya dan tradisi yang masih terus dilestarikan sebagai bagian dari identitas desa.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center">
+      <a class="bg-primary text-white font-label-md text-sm font-bold px-8 py-3.5 rounded-full hover:bg-primary-container hover:shadow-lg transition-all duration-300 inline-flex items-center gap-2" href="{% url 'potensi' %}">
+        Lihat Seluruh Potensi
+        <span class="material-symbols-outlined text-lg">arrow_forward</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 5. UMKM Unggulan (Produk Lokal Desa) -->
+  <section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto overflow-hidden" id="umkm">
+    <div class="max-w-3xl mb-8" data-aos="fade-up">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-secondary-container/20 text-secondary font-label-sm text-xs font-bold uppercase tracking-wider mb-2">
+        Kreativitas Warga
+      </span>
+      <h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-3 font-bold">
+        Produk Lokal Desa
+      </h2>
+      <p class="text-on-surface-variant font-body-md text-sm md:text-base leading-relaxed mb-3">
+        UMKM menjadi salah satu penggerak ekonomi masyarakat Desa Sumberagung. Berbagai produk lokal dihasilkan melalui keterampilan dan kreativitas warga, mulai dari olahan pangan hingga produk usaha lainnya. Melalui halaman ini, pengunjung dapat mengenal lebih dekat UMKM yang telah didata dan didampingi sebagai bagian dari program pemberdayaan masyarakat.
+      </p>
+      <!-- Disclaimer Note -->
+      <div class="p-3.5 bg-surface-container-low rounded-xl border-l-4 border-secondary text-xs text-on-surface-variant italic">
+        💡 <strong>Catatan:</strong> Daftar ini memuat UMKM yang berpartisipasi dalam kegiatan pendataan dan pendampingan, sehingga belum mewakili seluruh UMKM di Desa Sumberagung.
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+      {% for umkm in umkm_list %}
+      <div class="bg-surface border border-outline-variant/60 rounded-2xl overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group flex flex-col" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:1 }}00">
+        <div class="h-48 bg-surface-container-low overflow-hidden relative">
+          {% if umkm.gambar_utama %}
+            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="{{ umkm.gambar_utama.url }}" alt="{{ umkm.nama_umkm }}">
+          {% else %}
+            <div class="w-full h-full flex items-center justify-center bg-secondary/5 text-secondary">
+              <span class="material-symbols-outlined text-5xl">storefront</span>
+            </div>
+          {% endif %}
+          <span class="absolute top-3 right-3 bg-secondary text-white font-label-sm text-[11px] px-2.5 py-0.5 rounded-full font-semibold shadow-sm">
+            {{ umkm.get_kategori_display }}
+          </span>
+        </div>
+        <div class="p-5 flex flex-col flex-grow">
+          <h3 class="font-headline-md text-lg text-on-surface font-bold mb-2">{{ umkm.nama_umkm }}</h3>
+          <p class="text-on-surface-variant text-xs md:text-sm mb-4 line-clamp-2 leading-relaxed flex-grow">{{ umkm.deskripsi }}</p>
+          <div class="mt-auto flex items-center justify-between pt-3 border-t border-outline-variant/40 text-xs">
+            <span class="text-on-surface-variant font-medium">Pemilik: {{ umkm.pemilik }}</span>
+            <a href="{% url 'umkm_detail' umkm.slug %}" class="text-primary font-bold hover:underline inline-flex items-center gap-1">
+              Detail <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-span-3 text-center py-8 text-on-surface-variant">
+        [DATA KATALOG PRODUK LOKAL UMKM SEDANG DIPERBARUI]
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="text-center">
+      <a class="bg-primary text-white font-label-md text-sm font-bold px-8 py-3.5 rounded-full hover:bg-primary-container hover:shadow-lg transition-all duration-300 inline-flex items-center gap-2" href="{% url 'umkm_list' %}">
+        Lihat Semua UMKM
+        <span class="material-symbols-outlined text-lg">arrow_forward</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 6. Budaya & Kehidupan Masyarakat -->
+  <section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto bg-surface-container-low rounded-3xl my-6 overflow-hidden" data-aos="fade-up">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      <div class="space-y-5">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-primary/10 text-primary font-label-sm text-xs font-bold uppercase tracking-wider">
+          Kearifan Lokal
+        </span>
+        <h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary font-bold">
+          Tradisi yang Tetap Hidup di Tengah Masyarakat
+        </h2>
+        <p class="font-body-md text-on-surface-variant text-sm md:text-base leading-relaxed">
+          Kehidupan masyarakat Desa Sumberagung dibangun di atas semangat kebersamaan, gotong royong, dan pelestarian budaya lokal. Berbagai tradisi, kesenian, serta kegiatan masyarakat menjadi bagian penting yang memperkuat identitas desa sekaligus menjaga nilai-nilai yang diwariskan dari generasi ke generasi.
+        </p>
+        <div>
+          <a class="bg-primary text-white font-label-md text-sm font-bold px-7 py-3.5 rounded-full hover:bg-primary-container hover:shadow-lg transition-all duration-300 inline-flex items-center gap-2" href="{% url 'galeri_list' %}?kategori=budaya">
+            Jelajahi Budaya Desa
+            <span class="material-symbols-outlined text-lg">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+      <div class="rounded-2xl overflow-hidden shadow-lg border border-outline-variant aspect-video">
+        <img class="w-full h-full object-cover" src="/media/potensi/budaya.png" alt="Gotong Royong & Budaya Desa">
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Program Pemberdayaan -->
+  <section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto overflow-hidden" data-aos="fade-up">
+    <div class="text-center mb-10 max-w-3xl mx-auto">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-primary/10 text-primary font-label-sm text-xs font-bold uppercase tracking-wider mb-2">
+        Pembangunan Berkelanjutan
+      </span>
+      <h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-3 font-bold">
+        Bersama Membangun Desa
+      </h2>
+      <p class="text-on-surface-variant font-body-md text-sm md:text-base leading-relaxed mb-6">
+        Berbagai program pemberdayaan masyarakat telah dilaksanakan untuk mendukung pengembangan potensi Desa Sumberagung. Kegiatan tersebut mencakup pendampingan UMKM, edukasi kesehatan, pelestarian lingkungan, serta pengembangan media informasi desa. Program-program ini diharapkan dapat memberikan manfaat yang berkelanjutan bagi masyarakat dan menjadi dasar bagi pengembangan desa di masa mendatang.
+      </p>
+      <a class="bg-primary text-white font-label-md text-sm font-bold px-8 py-3.5 rounded-full hover:bg-primary-container hover:shadow-lg transition-all duration-300 inline-flex items-center gap-2" href="{% url 'pemberdayaan' %}">
+        Lihat Program Pemberdayaan
+        <span class="material-symbols-outlined text-lg">arrow_forward</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 8. Video Profil Desa -->
+  <section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto bg-surface-container-lowest py-12 rounded-3xl overflow-hidden border border-outline-variant/60" data-aos="fade-up">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center px-4 md:px-8">
+      <div class="space-y-4">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-secondary-container/20 text-secondary font-label-sm text-xs font-bold uppercase tracking-wider">
+          Dokumentasi Audio Visual
+        </span>
+        <h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary font-bold">
+          Kenali Desa Sumberagung Melalui Video
+        </h2>
+        <p class="text-on-surface-variant font-body-md text-sm md:text-base leading-relaxed">
+          Saksikan video profil Desa Sumberagung untuk melihat secara lebih dekat keindahan alam, aktivitas masyarakat, potensi desa, serta berbagai cerita yang menjadi bagian dari kehidupan sehari-hari warga.
+        </p>
+        <div class="pt-2">
+          <a class="bg-secondary text-white font-label-md text-sm font-bold px-7 py-3.5 rounded-full hover:bg-secondary-container hover:shadow-lg transition-all duration-300 inline-flex items-center gap-2" href="{% if profil.video_url %}{{ profil.video_url }}{% else %}https://youtu.be/OiGS7Sqv56k{% endif %}" target="_blank" rel="noopener noreferrer">
+            Tonton Video Profil
+            <span class="material-symbols-outlined text-lg">play_circle</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Player Iframe -->
+      <div class="relative rounded-2xl overflow-hidden aspect-video shadow-xl border border-outline-variant">
+        <iframe class="w-full h-full rounded-2xl" src="{% if profil.video_url %}{{ profil.embed_video_url }}{% else %}https://www.youtube.com/embed/OiGS7Sqv56k{% endif %}" title="Video Profil Desa Sumberagung" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Artikel -->
+  <section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto overflow-hidden" id="artikel" data-aos="fade-up">
+    <div class="max-w-3xl mb-8">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-primary/10 text-primary font-label-sm text-xs font-bold uppercase tracking-wider mb-2">
+        Kabar & Publikasi
+      </span>
+      <h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-3 font-bold">
+        Cerita dan Informasi Desa
+      </h2>
+      <p class="text-on-surface-variant font-body-md text-sm md:text-base leading-relaxed">
+        Temukan berbagai artikel yang membahas potensi desa, UMKM, budaya, lingkungan, serta kegiatan pemberdayaan masyarakat. Melalui artikel-artikel ini, kami berharap informasi mengenai Desa Sumberagung dapat tersampaikan secara lebih mendalam dan mudah dipahami.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      {% for art in artikel_list %}
+      <a class="group flex flex-col h-full bg-surface border border-outline-variant/60 rounded-2xl overflow-hidden p-4 hover:shadow-lg hover:-translate-y-1 transition-all duration-300" href="{% url 'artikel_detail' art.slug %}" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:1 }}00">
+        <div class="rounded-xl overflow-hidden mb-3 h-40 bg-surface-container-low">
+          {% if art.gambar_header %}
+            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="{{ art.gambar_header.url }}" alt="{{ art.judul }}">
+          {% else %}
+            <div class="w-full h-full flex items-center justify-center bg-primary-container/10 text-primary">
+              <span class="material-symbols-outlined text-4xl">newspaper</span>
+            </div>
+          {% endif %}
+        </div>
+        <span class="text-primary font-label-sm text-xs font-semibold uppercase tracking-wider mb-1">{{ art.get_kategori_display }}</span>
+        <h3 class="font-headline-md text-base font-bold text-on-surface group-hover:text-primary transition-colors line-clamp-2 mb-2">{{ art.judul }}</h3>
+        <p class="text-xs text-on-surface-variant line-clamp-2 mt-auto leading-relaxed">{{ art.ringkasan }}</p>
+      </a>
+      {% empty %}
+      <div class="col-span-4 text-center py-8 text-on-surface-variant">
+        [BELUM ADA ARTIKEL TERPUBLIKASI]
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="text-center">
+      <a class="bg-primary text-white font-label-md text-sm font-bold px-8 py-3.5 rounded-full hover:bg-primary-container hover:shadow-lg transition-all duration-300 inline-flex items-center gap-2" href="{% url 'artikel_list' %}">
+        Baca Semua Artikel
+        <span class="material-symbols-outlined text-lg">arrow_forward</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 10. Penutup (Call to Action) -->
+  <section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto bg-gradient-to-br from-primary via-primary-container to-tertiary text-white rounded-3xl my-8 p-8 md:p-14 text-center shadow-xl overflow-hidden relative" data-aos="fade-up">
+    <div class="relative z-10 max-w-3xl mx-auto space-y-5">
+      <h2 class="font-headline-lg-mobile md:font-headline-lg text-2xl md:text-4xl font-bold drop-shadow-sm">
+        Mari Mengenal Lebih Dekat Desa Sumberagung
+      </h2>
+      <p class="font-body-md text-sm md:text-base text-white/90 leading-relaxed">
+        Desa Sumberagung menyimpan berbagai potensi yang lahir dari alam, budaya, dan semangat masyarakatnya. Melalui Jelajah Sumberagung, kami berharap semakin banyak masyarakat yang mengenal, mengapresiasi, serta mendukung perkembangan potensi lokal. Mari bersama menjelajahi desa, mengenal cerita di balik setiap potensi, dan menjadi bagian dari upaya membangun masa depan Desa Sumberagung.
+      </p>
+      <div class="pt-4 flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="https://maps.google.com/?q=Desa+Sumberagung+Weleri+Kendal" target="_blank" rel="noopener noreferrer" class="bg-white text-primary font-label-md text-sm font-bold px-8 py-4 rounded-full hover:bg-primary-fixed hover:shadow-xl transition-all duration-300 inline-flex items-center justify-center gap-2">
+          Lihat Lokasi Desa
+          <span class="material-symbols-outlined text-lg">location_on</span>
+        </a>
+        <a href="{% url 'tentang' %}#kontak" class="bg-white/10 backdrop-blur-md border border-white/30 text-white font-label-md text-sm font-semibold px-8 py-4 rounded-full hover:bg-white/20 transition-all duration-300 inline-flex items-center justify-center gap-2">
+          Hubungi Kami
+          <span class="material-symbols-outlined text-lg">call</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}
+

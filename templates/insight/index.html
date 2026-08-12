@@ -1,0 +1,309 @@
+{% extends 'base.html' %}
+
+{% block title %}Insight Kesehatan - Jelajah Sumberagung{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<header class="relative w-full min-h-[45vh] md:min-h-[55vh] flex items-center justify-center overflow-hidden mb-12">
+  <div class="absolute inset-0 w-full h-full">
+    <div class="bg-cover bg-center w-full h-full absolute inset-0 z-0" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAFwJgpOzUbGPJe00FCcQIyS5gtQAlJsuCMpgeo2GJP34zsHPq6XQFYjpkrwdiWpRiHJOtH8RpLSi9jDxkCYlqR9z_9gGBDE5XNh6T7dFZD-aFkz_-UQDLtnCOr-NBbivOuGEUlWO9eIXYISEe6bYQOqPpb0fb4llp4HTKwX2hkaza1XbDYAtMlWhF_9KW9uojrXPejV6iWDKOzVSctBPE2VXgSzP5Lgf01A6RRsrU11-vJGgkZwUmD')"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-surface z-10"></div>
+  </div>
+  
+  <div class="relative z-20 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center py-16">
+    <span data-aos="zoom-in" class="inline-block px-4 py-1.5 rounded-full bg-primary-container/30 text-white backdrop-blur-md font-label-md text-xs font-semibold mb-6 shadow-sm border border-white/20">
+      Dokumentasi Kesehatan KKN
+    </span>
+    <h1 data-aos="fade-up" data-aos-delay="100" class="font-display-lg text-3xl md:text-5xl text-white font-bold mb-6 md:w-3/4 mx-auto drop-shadow-md">
+      Insight <span class="text-primary-fixed">Kesehatan Masyarakat</span>
+    </h1>
+    <p data-aos="fade-up" data-aos-delay="200" class="font-body-lg text-body-lg text-white/90 md:w-2/3 mx-auto leading-relaxed">
+      Tinjauan Data Agregat Kesehatan, Skrining Metabolik Posyandu Lansia, & Edukasi Gaya Hidup Sehat
+    </p>
+  </div>
+</header>
+
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-12">
+
+
+  <!-- Disclaimer Medis Box -->
+  <div class="bg-amber-50 border-l-4 border-amber-600 rounded-2xl p-6 mb-12 shadow-sm text-amber-950 max-w-4xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+    <div class="flex items-start gap-4">
+      <span class="material-symbols-outlined text-amber-600 text-2xl shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;">info</span>
+      <div>
+        <h3 class="font-label-md text-sm font-bold text-amber-900 mb-1">Disclaimer Medis & Parsial Data</h3>
+        <p class="font-body-md text-xs text-amber-900/90 leading-relaxed">
+          Data pada halaman ini merupakan ringkasan hasil kegiatan/skrining peserta terdaftar program pendampingan dan tidak merepresentasikan kondisi kesehatan seluruh masyarakat Desa Sumberagung. Informasi ditampilkan untuk tujuan dokumentasi dan edukasi, bukan sebagai diagnosis medis resmi. Demi privasi, tidak ada NIK, nomor KK, atau data pribadi individu yang dipublikasikan.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  {% for ins in insights %}
+  <!-- Insight Main Block -->
+  <div class="space-y-12 mb-16" data-aos="fade-up">
+    <!-- Overview Stats Bar -->
+    <div class="bg-surface-container-low rounded-3xl p-6 border border-outline-variant/60 shadow-sm">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Total Peserta -->
+        <div class="bg-surface rounded-2xl p-5 shadow-sm border border-outline-variant/40 flex items-center gap-4">
+          <div class="bg-primary/10 text-primary w-12 h-12 rounded-xl flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-2xl">group</span>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-on-surface-variant">Total Peserta Skrining</p>
+            <p class="font-headline-md text-xl font-bold text-on-surface">{{ ins.jumlah_peserta }} Jiwa</p>
+          </div>
+        </div>
+
+        <!-- Tanggal Kegiatan -->
+        <div class="bg-surface rounded-2xl p-5 shadow-sm border border-outline-variant/40 flex items-center gap-4">
+          <div class="bg-secondary/10 text-secondary w-12 h-12 rounded-xl flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-2xl">event</span>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-on-surface-variant">Tanggal Pelaksanaan</p>
+            <p class="font-headline-md text-xl font-bold text-on-surface">{{ ins.tanggal_kegiatan|date:"d F Y" }}</p>
+          </div>
+        </div>
+
+        <!-- Lokasi Skrining -->
+        <div class="bg-surface rounded-2xl p-5 shadow-sm border border-outline-variant/40 flex items-center gap-4">
+          <div class="bg-tertiary-container/10 text-primary w-12 h-12 rounded-xl flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-2xl">location_on</span>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-on-surface-variant">Lokasi Kegiatan</p>
+            <p class="font-headline-md text-base font-bold text-on-surface line-clamp-1">{{ ins.lokasi }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Narrative Quote Box -->
+    <div class="bg-surface p-6 md:p-8 rounded-3xl border border-outline-variant/60 shadow-sm">
+      <div class="flex items-start gap-4">
+        <span class="material-symbols-outlined text-primary text-4xl shrink-0">insights</span>
+        <div>
+          <h3 class="font-bold text-base text-primary mb-2">{{ ins.judul_kegiatan }}</h3>
+          <p class="font-body-lg text-sm text-on-surface-variant leading-relaxed italic">
+            "{{ ins.ringkasan_hasil }}"
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Narrative & Charts Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- Interactive Demographic Full Pie Insight -->
+      <div class="bg-surface rounded-3xl p-6 md:p-8 shadow-sm border border-outline-variant/60">
+        <h2 class="font-headline-lg text-lg font-bold text-primary mb-6 flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">pie_chart</span>
+          Demografi Peserta Skrining
+        </h2>
+        <div class="flex flex-col items-center">
+          <!-- Full Interactive SVG Pie Chart Container -->
+          <div class="relative w-48 h-48 flex items-center justify-center mb-6">
+            <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-md overflow-visible">
+              <!-- Slice 1: Laki-laki (Hijau Tua) -->
+              <path d="M 100 100 L 100 20 A 80 80 0 {{ ins.lakilaki_large_arc }} 1 {{ ins.lakilaki_svg_x }} {{ ins.lakilaki_svg_y }} Z" 
+                    fill="#154212" 
+                    class="transition-all duration-300 hover:opacity-90 cursor-pointer origin-center hover:scale-105"
+                    onmousemove="showInsightTooltip(event, 'Laki-laki', '{{ ins.jumlah_lakilaki }} Jiwa ({{ ins.lakilaki_persen }}%)')"
+                    onmouseleave="hideInsightTooltip()"/>
+              
+              <!-- Slice 2: Perempuan (Hijau Muda) -->
+              <path d="M 100 100 L {{ ins.lakilaki_svg_x }} {{ ins.lakilaki_svg_y }} A 80 80 0 {{ ins.perempuan_large_arc }} 1 100 20 Z" 
+                    fill="#a1d494" 
+                    class="transition-all duration-300 hover:opacity-90 cursor-pointer origin-center hover:scale-105"
+                    onmousemove="showInsightTooltip(event, 'Perempuan', '{{ ins.jumlah_perempuan }} Jiwa ({{ ins.perempuan_persen }}%)')"
+                    onmouseleave="hideInsightTooltip()"/>
+            </svg>
+          </div>
+
+
+
+          <div class="flex justify-center gap-6 w-full text-xs">
+            <div class="flex items-center gap-2 cursor-pointer hover:opacity-80">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#a1d494] shadow-sm"></span>
+              <span class="font-semibold text-on-surface-variant">Perempuan ({{ ins.jumlah_perempuan }} Jiwa / {{ ins.perempuan_persen }}%)</span>
+            </div>
+            <div class="flex items-center gap-2 cursor-pointer hover:opacity-80">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#154212] shadow-sm"></span>
+              <span class="font-semibold text-on-surface-variant">Laki-laki ({{ ins.jumlah_lakilaki }} Jiwa / {{ ins.lakilaki_persen }}%)</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Interactive Age Range Bar Chart -->
+      <div class="bg-surface rounded-3xl p-6 md:p-8 shadow-sm border border-outline-variant/60">
+        <h2 class="font-headline-lg text-lg font-bold text-primary mb-6 flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">bar_chart</span>
+          Distribusi Rentang Usia Peserta
+        </h2>
+        <div class="h-48 flex items-end justify-between gap-4 mb-4 border-b border-outline-variant/40 pb-2 pt-8">
+          <!-- Bar 1: 60-65 Th -->
+          <div class="w-full bg-surface-container-highest rounded-t-lg relative cursor-pointer transition-all duration-300 hover:bg-primary/30 hover:scale-105 origin-bottom" 
+               style="height: {{ ins.persen_usia_60_65_css }}%;"
+               onmousemove="showInsightTooltip(event, 'Usia 60-65 Tahun', '{{ ins.jumlah_usia_60_65 }} Orang ({{ ins.persen_usia_60_65 }}%)')"
+               onmouseleave="hideInsightTooltip()">
+            <span class="absolute -top-6 w-full text-center text-[11px] font-semibold text-on-surface-variant leading-none">
+              {{ ins.jumlah_usia_60_65 }} Orang<br/><span class="text-[10px] opacity-80">({{ ins.persen_usia_60_65 }}%)</span>
+            </span>
+          </div>
+
+          <!-- Bar 2: 66-70 Th -->
+          <div class="w-full bg-primary rounded-t-lg relative cursor-pointer transition-all duration-300 hover:bg-primary-container hover:scale-105 origin-bottom" 
+               style="height: {{ ins.persen_usia_66_70_css }}%;"
+               onmousemove="showInsightTooltip(event, 'Usia 66-70 Tahun', '{{ ins.jumlah_usia_66_70 }} Orang ({{ ins.persen_usia_66_70 }}%)')"
+               onmouseleave="hideInsightTooltip()">
+            <span class="absolute -top-6 w-full text-center text-[11px] font-bold text-primary leading-none">
+              {{ ins.jumlah_usia_66_70 }} Orang<br/><span class="text-[10px] opacity-80">({{ ins.persen_usia_66_70 }}%)</span>
+            </span>
+          </div>
+
+          <!-- Bar 3: 71-75 Th -->
+          <div class="w-full bg-surface-container-highest rounded-t-lg relative cursor-pointer transition-all duration-300 hover:bg-primary/30 hover:scale-105 origin-bottom" 
+               style="height: {{ ins.persen_usia_71_75_css }}%;"
+               onmousemove="showInsightTooltip(event, 'Usia 71-75 Tahun', '{{ ins.jumlah_usia_71_75 }} Orang ({{ ins.persen_usia_71_75 }}%)')"
+               onmouseleave="hideInsightTooltip()">
+            <span class="absolute -top-6 w-full text-center text-[11px] font-semibold text-on-surface-variant leading-none">
+              {{ ins.jumlah_usia_71_75 }} Orang<br/><span class="text-[10px] opacity-80">({{ ins.persen_usia_71_75 }}%)</span>
+            </span>
+          </div>
+
+          <!-- Bar 4: 75+ Th -->
+          <div class="w-full bg-surface-container-highest rounded-t-lg relative cursor-pointer transition-all duration-300 hover:bg-primary/30 hover:scale-105 origin-bottom" 
+               style="height: {{ ins.persen_usia_75_plus_css }}%;"
+               onmousemove="showInsightTooltip(event, 'Usia 75+ Tahun', '{{ ins.jumlah_usia_75_plus }} Orang ({{ ins.persen_usia_75_plus }}%)')"
+               onmouseleave="hideInsightTooltip()">
+            <span class="absolute -top-6 w-full text-center text-[11px] font-semibold text-on-surface-variant leading-none">
+              {{ ins.jumlah_usia_75_plus }} Orang<br/><span class="text-[10px] opacity-80">({{ ins.persen_usia_75_plus }}%)</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="flex justify-between text-xs font-semibold text-on-surface-variant text-center">
+          <div class="w-full">60-65 Th</div>
+          <div class="w-full">66-70 Th</div>
+          <div class="w-full">71-75 Th</div>
+          <div class="w-full">75+ Th</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Floating Interactive Tooltip Element -->
+    <div id="insight-tooltip" class="fixed hidden z-50 bg-black/90 text-white text-xs px-3 py-2 rounded-xl shadow-xl backdrop-blur-md pointer-events-none transition-opacity duration-200 border border-white/20">
+      <span id="insight-tooltip-title" class="font-bold block text-primary-fixed"></span>
+      <span id="insight-tooltip-val" class="font-semibold text-white"></span>
+    </div>
+
+    <script>
+      function showInsightTooltip(e, label, val) {
+        const tooltip = document.getElementById('insight-tooltip');
+        document.getElementById('insight-tooltip-title').innerText = label;
+        document.getElementById('insight-tooltip-val').innerText = 'Hasil / Persentase: ' + val;
+        
+        tooltip.style.left = (e.clientX + 12) + 'px';
+        tooltip.style.top = (e.clientY + 12) + 'px';
+        tooltip.classList.remove('hidden');
+      }
+
+      function hideInsightTooltip() {
+        const tooltip = document.getElementById('insight-tooltip');
+        tooltip.classList.add('hidden');
+      }
+    </script>
+
+
+    <!-- Ringkasan Skrining Metabolik & Indikator -->
+    <div class="bg-surface-container-low p-6 md:p-8 rounded-3xl border border-outline-variant/40">
+      <h2 class="font-headline-lg text-lg font-bold text-primary mb-6 text-center">Ringkasan Skrining Metabolik & Indikator</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <!-- Gula Darah -->
+        <div class="bg-surface rounded-2xl p-5 shadow-sm border border-outline-variant/60 text-center">
+          <h3 class="font-headline-md text-sm font-bold mb-3 text-on-surface">Gula Darah</h3>
+          <div class="flex items-center justify-center mb-2">
+            <div class="w-16 h-16 rounded-full border-4 border-amber-600 flex flex-col items-center justify-center bg-amber-50 leading-tight">
+              <span class="font-headline-md text-sm font-bold text-amber-700">{{ ins.gula_darah_persen }}%</span>
+              <span class="text-[9px] text-amber-900 font-semibold">{{ ins.jumlah_gula_darah_diatas }} Orang</span>
+            </div>
+          </div>
+          <p class="text-[11px] text-on-surface-variant font-medium">{{ ins.gula_darah_ket }}</p>
+        </div>
+
+        <!-- Kolesterol -->
+        <div class="bg-surface rounded-2xl p-5 shadow-sm border border-outline-variant/60 text-center">
+          <h3 class="font-headline-md text-sm font-bold mb-3 text-on-surface">Kolesterol</h3>
+          <div class="flex items-center justify-center mb-2">
+            <div class="w-16 h-16 rounded-full border-4 border-secondary flex flex-col items-center justify-center bg-secondary/5 leading-tight">
+              <span class="font-headline-md text-sm font-bold text-secondary">{{ ins.kolesterol_persen }}%</span>
+              <span class="text-[9px] text-secondary font-semibold">{{ ins.jumlah_kolesterol_diatas }} Orang</span>
+            </div>
+          </div>
+          <p class="text-[11px] text-on-surface-variant font-medium">{{ ins.kolesterol_ket }}</p>
+        </div>
+
+        <!-- Asam Urat -->
+        <div class="bg-surface rounded-2xl p-5 shadow-sm border border-outline-variant/60 text-center">
+          <h3 class="font-headline-md text-sm font-bold mb-3 text-on-surface">Asam Urat</h3>
+          <div class="flex items-center justify-center mb-2">
+            <div class="w-16 h-16 rounded-full border-4 border-primary flex flex-col items-center justify-center bg-primary/5 leading-tight">
+              <span class="font-headline-md text-sm font-bold text-primary">{{ ins.asam_urat_persen }}%</span>
+              <span class="text-[9px] text-primary font-semibold">{{ ins.jumlah_asam_urat_normal }} Orang</span>
+            </div>
+          </div>
+          <p class="text-[11px] text-on-surface-variant font-medium">{{ ins.asam_urat_ket }}</p>
+        </div>
+
+        <!-- Tekanan Darah -->
+        <div class="bg-surface rounded-2xl p-5 shadow-sm border border-outline-variant/60 text-center">
+          <h3 class="font-headline-md text-sm font-bold mb-3 text-on-surface">Tekanan Darah</h3>
+          <div class="flex items-center justify-center mb-2">
+            <div class="w-16 h-16 rounded-full border-4 border-rose-600 flex flex-col items-center justify-center bg-rose-50 leading-tight">
+              <span class="font-headline-md text-sm font-bold text-rose-700">{{ ins.tekanan_darah_persen }}%</span>
+              <span class="text-[9px] text-rose-900 font-semibold">{{ ins.jumlah_tekanan_darah_diatas }} Orang</span>
+            </div>
+          </div>
+          <p class="text-[11px] text-on-surface-variant font-medium">{{ ins.tekanan_darah_ket }}</p>
+        </div>
+
+
+        {% for extra in ins.indikator_tambahan.all %}
+        <!-- Dynamic Extra Indicator Added by Admin -->
+        <div class="bg-surface rounded-2xl p-5 shadow-sm border border-outline-variant/60 text-center">
+          <h3 class="font-headline-md text-sm font-bold mb-3 text-on-surface">{{ extra.nama_indikator }}</h3>
+          <div class="flex items-center justify-center mb-2">
+            <div class="w-16 h-16 rounded-full border-4 border-emerald-600 flex items-center justify-center bg-emerald-50">
+              <span class="font-headline-md text-base font-bold text-emerald-800">{{ extra.nilai_persen }}</span>
+            </div>
+          </div>
+          <p class="text-[11px] text-on-surface-variant font-medium">{{ extra.keterangan }}</p>
+        </div>
+        {% endfor %}
+      </div>
+
+      {% if ins.indikator_lain %}
+      <!-- Text Description for Indikator Lain -->
+      <div class="bg-surface p-5 rounded-2xl border border-outline-variant/40 text-xs text-on-surface-variant">
+        <h4 class="font-bold text-primary mb-1 flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-base">checklist</span>
+          Catatan Pemeriksaan Fisik & Indikator Lain:
+        </h4>
+        <p class="leading-relaxed">{{ ins.indikator_lain }}</p>
+      </div>
+      {% endif %}
+    </div>
+
+
+  </div>
+  {% empty %}
+  <div class="text-center py-12 bg-surface rounded-3xl border border-outline-variant">
+    <p class="text-on-surface-variant font-medium">[BELUM ADA REKAP INSIGHT KESEHATAN TERSEDIA]</p>
+  </div>
+  {% endfor %}
+</main>
+{% endblock %}

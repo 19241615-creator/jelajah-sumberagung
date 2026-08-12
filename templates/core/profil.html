@@ -1,0 +1,397 @@
+{% extends 'base.html' %}
+
+{% block title %}Profil Desa Sumberagung{% endblock %}
+{% block meta_description %}Informasi lengkap mengenai sejarah, geografi, dan kondisi umum Desa Sumberagung.{% endblock %}
+
+
+{% block content %}
+<!-- 1. Header Halaman -->
+<header class="relative w-full min-h-[45vh] md:min-h-[55vh] flex items-center justify-center overflow-hidden mb-12">
+  <div class="absolute inset-0 w-full h-full">
+    <div class="bg-cover bg-center w-full h-full absolute inset-0 z-0" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAFwJgpOzUbGPJe00FCcQIyS5gtQAlJsuCMpgeo2GJP34zsHPq6XQFYjpkrwdiWpRiHJOtH8RpLSi9jDxkCYlqR9z_9gGBDE5XNh6T7dFZD-aFkz_-UQDLtnCOr-NBbivOuGEUlWO9eIXYISEe6bYQOqPpb0fb4llp4HTKwX2hkaza1XbDYAtMlWhF_9KW9uojrXPejV6iWDKOzVSctBPE2VXgSzP5Lgf01A6RRsrU11-vJGgkZwUmD')"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-surface z-10"></div>
+  </div>
+  
+  <div class="relative z-20 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center py-16">
+    <span data-aos="zoom-in" class="inline-block px-4 py-1.5 rounded-full bg-primary-container/30 text-white backdrop-blur-md font-label-md text-xs font-bold uppercase tracking-wider mb-6 shadow-sm border border-white/20">
+      Informasi Wilayah & Administrasi
+    </span>
+    <h1 data-aos="fade-up" data-aos-delay="100" class="font-display-lg text-3xl md:text-5xl text-white font-bold mb-4 md:w-3/4 mx-auto drop-shadow-md">
+      Data Umum <span class="text-primary-fixed">Desa Sumberagung</span>
+    </h1>
+    <p data-aos="fade-up" data-aos-delay="200" class="font-body-lg text-sm md:text-base text-white/90 md:w-2/3 mx-auto leading-relaxed">
+      Mengenal Desa Sumberagung melalui informasi dasar mengenai letak geografis, karakteristik wilayah, kondisi penduduk, serta gambaran umum yang menjadi identitas desa.
+    </p>
+  </div>
+</header>
+
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-section-gap space-y-12">
+  
+  <!-- 2. Identitas Desa -->
+  <section class="bg-surface rounded-3xl p-6 md:p-10 border border-outline-variant/60 shadow-sm" data-aos="fade-up">
+    <div class="flex items-center gap-3 mb-6 pb-4 border-b border-outline-variant/40">
+      <span class="material-symbols-outlined text-primary text-3xl">fingerprint</span>
+      <h2 class="font-headline-md text-2xl text-primary font-bold">Identitas Desa</h2>
+    </div>
+
+    <p class="font-body-md text-on-surface-variant leading-relaxed text-sm md:text-base mb-8">
+      Desa Sumberagung merupakan salah satu desa yang berada di Kecamatan Weleri, Kabupaten Kendal, Provinsi Jawa Tengah. Desa ini memiliki karakter masyarakat yang erat dengan sektor pertanian, peternakan, dan usaha mikro yang menjadi bagian penting dalam kehidupan sehari-hari masyarakat.
+    </p>
+
+    <!-- Informasi Dasar Table Grid -->
+    <div class="overflow-x-auto rounded-2xl border border-outline-variant/60 shadow-xs">
+      <table class="w-full text-left text-xs md:text-sm border-collapse">
+        <thead>
+          <tr class="bg-primary/10 text-primary font-bold border-b border-outline-variant/60">
+            <th class="p-4 border-r border-outline-variant/40 w-1/3">Informasi</th>
+            <th class="p-4">Keterangan</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-outline-variant/40 text-on-surface-variant">
+          <tr><td class="p-4 font-semibold text-on-surface">Nama Desa</td><td class="p-4 font-bold text-primary">Desa Sumberagung</td></tr>
+          <tr class="bg-surface-container-low"><td class="p-4 font-semibold text-on-surface">Kecamatan</td><td class="p-4">Weleri</td></tr>
+          <tr><td class="p-4 font-semibold text-on-surface">Kabupaten</td><td class="p-4">Kendal</td></tr>
+          <tr class="bg-surface-container-low"><td class="p-4 font-semibold text-on-surface">Provinsi</td><td class="p-4">Jawa Tengah</td></tr>
+          <tr><td class="p-4 font-semibold text-on-surface">Kode Pos</td><td class="p-4 font-mono font-bold">51355</td></tr>
+          <tr class="bg-surface-container-low"><td class="p-4 font-semibold text-on-surface">Luas Wilayah</td><td class="p-4 font-bold text-primary">2,15 km²</td></tr>
+          <tr><td class="p-4 font-semibold text-on-surface">Jumlah Dusun</td><td class="p-4">4 (empat) — Dusun Bojong, Krajan, Kemiri, & Karangdowo</td></tr>
+          <tr class="bg-surface-container-low"><td class="p-4 font-semibold text-on-surface">Jumlah RW</td><td class="p-4">10 (sepuluh)</td></tr>
+          <tr><td class="p-4 font-semibold text-on-surface">Jumlah RT</td><td class="p-4">29 (dua puluh sembilan)</td></tr>
+          <tr class="bg-surface-container-low"><td class="p-4 font-semibold text-on-surface">Koordinat Geografis</td><td class="p-4 font-mono">6°58′43″S 110°5′10″E (6,9773° LS dan 110,0857° BT)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. Letak Geografis & Peta Peta -->
+  <section class="bg-surface rounded-3xl p-6 md:p-10 border border-outline-variant/60 shadow-sm" data-aos="fade-up">
+    <div class="flex items-center gap-3 mb-6 pb-4 border-b border-outline-variant/40">
+      <span class="material-symbols-outlined text-primary text-3xl">map</span>
+      <h2 class="font-headline-md text-2xl text-primary font-bold">Letak Geografis</h2>
+    </div>
+
+    <p class="font-body-md text-on-surface-variant leading-relaxed text-sm md:text-base mb-8">
+      Desa Sumberagung berada di wilayah Kecamatan Weleri, Kabupaten Kendal, yang merupakan salah satu kawasan strategis di bagian utara Provinsi Jawa Tengah. Lokasinya memberikan kemudahan akses menuju pusat kecamatan maupun wilayah sekitarnya sehingga mendukung aktivitas masyarakat di bidang pertanian, perdagangan, dan pelayanan publik.
+    </p>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-8">
+      <!-- Batas Wilayah Table -->
+      <div class="lg:col-span-5 space-y-4">
+        <h3 class="font-label-md text-xs font-bold text-primary uppercase tracking-wider">Batas Wilayah Administrasi</h3>
+        <div class="overflow-hidden rounded-2xl border border-outline-variant/60">
+          <table class="w-full text-left text-xs md:text-sm border-collapse">
+            <thead>
+              <tr class="bg-primary/10 text-primary font-bold border-b border-outline-variant/60">
+                <th class="p-3.5 border-r border-outline-variant/40 w-1/3">Arah</th>
+                <th class="p-3.5">Berbatasan Dengan</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/40 text-on-surface-variant">
+              <tr><td class="p-3.5 font-bold text-primary">Utara</td><td class="p-3.5">Desa Manggungsari</td></tr>
+              <tr class="bg-surface-container-low"><td class="p-3.5 font-bold text-primary">Selatan</td><td class="p-3.5">Desa Sidomukti</td></tr>
+              <tr><td class="p-3.5 font-bold text-primary">Timur</td><td class="p-3.5">Desa Ngasinan dan Desa Nawangsari</td></tr>
+              <tr class="bg-surface-container-low"><td class="p-3.5 font-bold text-primary">Barat</td><td class="p-3.5">Desa Bumiayu</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Google Maps Embed -->
+      <div class="lg:col-span-7 h-[360px] rounded-2xl overflow-hidden border border-outline-variant/60 relative shadow-inner">
+        <iframe class="w-full h-full border-0" src="https://maps.google.com/maps?q=Desa%20Sumberagung%20Weleri%20Kendal&t=&z=14&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Gambaran Umum Desa -->
+  <section class="bg-surface rounded-3xl p-6 md:p-10 border border-outline-variant/60 shadow-sm" data-aos="fade-up">
+    <div class="flex items-center gap-3 mb-6 pb-4 border-b border-outline-variant/40">
+      <span class="material-symbols-outlined text-primary text-3xl">domain</span>
+      <h2 class="font-headline-md text-2xl text-primary font-bold">Gambaran Umum Desa</h2>
+    </div>
+    <div class="space-y-4 font-body-md text-on-surface-variant leading-relaxed text-sm md:text-base">
+      <p>
+        Desa Sumberagung merupakan desa yang berkembang dengan memanfaatkan potensi sumber daya alam dan sumber daya manusia yang dimiliki. Sebagian besar aktivitas masyarakat didukung oleh sektor pertanian dan peternakan, sementara usaha mikro, kecil, dan menengah (UMKM) terus berkembang sebagai salah satu penggerak ekonomi lokal.
+      </p>
+      <p>
+        Kehidupan masyarakat masih mencerminkan nilai-nilai kebersamaan dan gotong royong yang menjadi bagian dari budaya lokal. Berbagai kegiatan sosial, ekonomi, dan budaya dilaksanakan secara aktif sebagai bentuk partisipasi masyarakat dalam pembangunan desa.
+      </p>
+    </div>
+  </section>
+
+  <!-- 5. Kondisi Geografis & Iklim -->
+  <section class="bg-surface rounded-3xl p-6 md:p-10 border border-outline-variant/60 shadow-sm" data-aos="fade-up">
+    <div class="flex items-center gap-3 mb-6 pb-4 border-b border-outline-variant/40">
+      <span class="material-symbols-outlined text-primary text-3xl">thermostat</span>
+      <h2 class="font-headline-md text-2xl text-primary font-bold">Kondisi Geografis</h2>
+    </div>
+
+    <p class="font-body-md text-on-surface-variant leading-relaxed text-sm md:text-base mb-6">
+      Kondisi geografis Desa Sumberagung memberikan dukungan terhadap berbagai aktivitas masyarakat, terutama pada sektor pertanian dan peternakan yang menjadi salah satu potensi utama desa.
+    </p>
+
+    <!-- Detailed Geographic Info Table -->
+    <div class="overflow-x-auto rounded-2xl border border-outline-variant/60 shadow-xs mb-4">
+      <table class="w-full text-left text-xs md:text-sm border-collapse">
+        <thead>
+          <tr class="bg-primary/10 text-primary font-bold border-b border-outline-variant/60">
+            <th class="p-4 border-r border-outline-variant/40 w-1/4">Informasi</th>
+            <th class="p-4">Kondisi / Keterangan</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-outline-variant/40 text-on-surface-variant">
+          <tr>
+            <td class="p-4 font-semibold text-on-surface">Topografi</td>
+            <td class="p-4 leading-relaxed">Kabupaten Kendal terbagi menjadi tiga zona topografi (pegunungan selatan, perbukitan tengah, serta dataran rendah pesisir utara). Kecamatan Weleri, tempat Desa Sumberagung berada, termasuk wilayah dataran rendah.</td>
+          </tr>
+          <tr class="bg-surface-container-low">
+            <td class="p-4 font-semibold text-on-surface">Ketinggian</td>
+            <td class="p-4 font-bold text-primary">Kecamatan Weleri memiliki ketinggian rata-rata sekitar 4,88 mdpl.</td>
+          </tr>
+          <tr>
+            <td class="p-4 font-semibold text-on-surface">Curah Hujan</td>
+            <td class="p-4 leading-relaxed">Rata-rata curah hujan Kabupaten Kendal sebesar 147,40 mm/bulan, dengan rata-rata 11,50 hari hujan per bulan. Curah hujan tertinggi terjadi pada bulan Februari sebesar 359,40 mm.</td>
+          </tr>
+          <tr class="bg-surface-container-low">
+            <td class="p-4 font-semibold text-on-surface">Suhu Rata-rata</td>
+            <td class="p-4 font-bold text-primary">Wilayah dataran rendah Memiliki suhu rata-rata sekitar 27°C (berada pada kisaran 27,60–31,80°C).</td>
+          </tr>
+          <tr>
+            <td class="p-4 font-semibold text-on-surface">Jenis Tanah</td>
+            <td class="p-4 leading-relaxed">Bagian utara Kabupaten Kendal, termasuk Kecamatan Weleri, didominasi dataran aluvial dan endapan aluvial produktif untuk sektor pertanian.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="p-3.5 bg-surface-container-low rounded-xl border-l-4 border-primary text-xs text-on-surface-variant italic">
+      💡 <strong>Catatan Refrensi:</strong> Data topografi, iklim, dan geologi spesifik Desa Sumberagung belum tersedia secara publik. Informasi di atas menggunakan data Kabupaten Kendal sebagai gambaran kondisi wilayah yang menjadi referensi resmi.
+    </div>
+  </section>
+
+  <!-- 6. Penggunaan Lahan -->
+  <section class="bg-surface rounded-3xl p-6 md:p-10 border border-outline-variant/60 shadow-sm" data-aos="fade-up">
+    <div class="flex items-center gap-3 mb-6 pb-4 border-b border-outline-variant/40">
+      <span class="material-symbols-outlined text-primary text-3xl">landscape</span>
+      <h2 class="font-headline-md text-2xl text-primary font-bold">Penggunaan Lahan</h2>
+    </div>
+
+    <p class="font-body-md text-on-surface-variant leading-relaxed text-sm md:text-base mb-6">
+      Pemanfaatan lahan di Desa Sumberagung didominasi oleh kawasan pertanian yang menjadi penopang utama aktivitas ekonomi masyarakat. Selain itu terdapat kawasan permukiman, fasilitas umum, serta lahan lainnya yang mendukung kehidupan masyarakat.
+    </p>
+
+    <div class="overflow-x-auto rounded-2xl border border-outline-variant/60 shadow-xs">
+      <table class="w-full text-left text-xs md:text-sm border-collapse">
+        <thead>
+          <tr class="bg-primary/10 text-primary font-bold border-b border-outline-variant/60">
+            <th class="p-4 border-r border-outline-variant/40 w-1/2">Jenis Lahan</th>
+            <th class="p-4">Estimasi / Peruntukan</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-outline-variant/40 text-on-surface-variant">
+          <tr><td class="p-4 font-semibold text-on-surface">Sawah Sawah Irigasi & Tadah Hujan</td><td class="p-4 font-bold text-primary">Kawasan Pertanian Utam</td></tr>
+          <tr class="bg-surface-container-low"><td class="p-4 font-semibold text-on-surface">Permukiman Warga</td><td class="p-4">Kawasan Pemukiman Dusun</td></tr>
+          <tr><td class="p-4 font-semibold text-on-surface">Pekarangan & Kebun</td><td class="p-4">Lahan Hortikultura & Tanaman Pangan</td></tr>
+          <tr class="bg-surface-container-low"><td class="p-4 font-semibold text-on-surface">Fasilitas Umum & Jalan Usaha Tani</td><td class="p-4">Infrastruktur Pendukung Desa</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 7. Demografi (Kondisi Penduduk) -->
+  <section class="bg-surface rounded-3xl p-6 md:p-10 border border-outline-variant/60 shadow-sm" data-aos="fade-up">
+    <div class="flex items-center gap-3 mb-6 pb-4 border-b border-outline-variant/40">
+      <span class="material-symbols-outlined text-primary text-3xl">groups</span>
+      <h2 class="font-headline-md text-2xl text-primary font-bold">Kondisi Penduduk (Demografi)</h2>
+    </div>
+
+    <p class="font-body-md text-on-surface-variant leading-relaxed text-sm md:text-base mb-8">
+      Penduduk Desa Sumberagung terdiri dari berbagai kelompok usia dengan latar belakang pekerjaan dan tingkat pendidikan yang beragam. Keberagaman tersebut menjadi modal penting dalam mendukung pembangunan desa dan pengembangan potensi lokal.
+    </p>
+
+    <!-- Stat Cards Summary -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
+      <div class="p-6 bg-primary/10 rounded-2xl border border-primary/20 text-center">
+        <span class="text-xs font-bold text-primary uppercase tracking-wider block mb-1">Penduduk Laki-Laki</span>
+        <span class="font-display-lg text-3xl font-bold text-primary">2.077 Jiwa</span>
+      </div>
+      <div class="p-6 bg-secondary-container/20 rounded-2xl border border-secondary/20 text-center">
+        <span class="text-xs font-bold text-secondary uppercase tracking-wider block mb-1">Penduduk Perempuan</span>
+        <span class="font-display-lg text-3xl font-bold text-secondary">2.002 Jiwa</span>
+      </div>
+      <div class="p-6 bg-tertiary-container/20 rounded-2xl border border-tertiary/20 text-center">
+        <span class="text-xs font-bold text-tertiary uppercase tracking-wider block mb-1">Total Penduduk</span>
+        <span class="font-display-lg text-3xl font-bold text-tertiary">4.079 Jiwa</span>
+      </div>
+    </div>
+
+    <!-- Kelompok Usia Table -->
+    <div class="pt-4">
+      <h3 class="font-label-md text-xs font-bold text-primary uppercase tracking-wider mb-4">Distribusi Kelompok Usia Kependudukan</h3>
+      <div class="overflow-x-auto rounded-2xl border border-outline-variant/60">
+        <table class="w-full text-left text-xs md:text-sm border-collapse">
+          <thead>
+            <tr class="bg-surface-container-high text-on-surface font-bold border-b border-outline-variant/60">
+              <th class="p-3 border-r border-outline-variant/40">Kelompok Usia</th>
+              <th class="p-3 border-r border-outline-variant/40">Laki-laki</th>
+              <th class="p-3 border-r border-outline-variant/40">Perempuan</th>
+              <th class="p-3">Total Jumlah</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant/40 text-on-surface-variant">
+            <tr><td class="p-3 font-semibold">0 - 4 Th</td><td class="p-3">111</td><td class="p-3">110</td><td class="p-3 font-bold text-primary">221</td></tr>
+            <tr class="bg-surface-container-low"><td class="p-3 font-semibold">5 - 9 Th</td><td class="p-3">156</td><td class="p-3">128</td><td class="p-3 font-bold text-primary">284</td></tr>
+            <tr><td class="p-3 font-semibold">10 - 14 Th</td><td class="p-3">160</td><td class="p-3">128</td><td class="p-3 font-bold text-primary">288</td></tr>
+            <tr class="bg-surface-container-low"><td class="p-3 font-semibold">15 - 19 Th</td><td class="p-3">134</td><td class="p-3">137</td><td class="p-3 font-bold text-primary">271</td></tr>
+            <tr><td class="p-3 font-semibold">20 - 24 Th</td><td class="p-3">152</td><td class="p-3">129</td><td class="p-3 font-bold text-primary">281</td></tr>
+            <tr class="bg-surface-container-low"><td class="p-3 font-semibold">25 - 29 Th</td><td class="p-3">129</td><td class="p-3">126</td><td class="p-3 font-bold text-primary">255</td></tr>
+            <tr><td class="p-3 font-semibold">30 - 34 Th</td><td class="p-3">167</td><td class="p-3">162</td><td class="p-3 font-bold text-primary">329</td></tr>
+            <tr class="bg-surface-container-low"><td class="p-3 font-semibold">35 - 39 Th</td><td class="p-3">189</td><td class="p-3">141</td><td class="p-3 font-bold text-primary">330</td></tr>
+            <tr><td class="p-3 font-semibold">40 - 44 Th</td><td class="p-3">177</td><td class="p-3">154</td><td class="p-3 font-bold text-primary">331</td></tr>
+            <tr class="bg-surface-container-low"><td class="p-3 font-semibold">45 - 49 Th</td><td class="p-3">159</td><td class="p-3">159</td><td class="p-3 font-bold text-primary">318</td></tr>
+            <tr><td class="p-3 font-semibold">50 - 54 Th</td><td class="p-3">130</td><td class="p-3">167</td><td class="p-3 font-bold text-primary">297</td></tr>
+            <tr class="bg-surface-container-low"><td class="p-3 font-semibold">55 - 59 Th</td><td class="p-3">116</td><td class="p-3">127</td><td class="p-3 font-bold text-primary">243</td></tr>
+            <tr><td class="p-3 font-semibold">60 - 64 Th</td><td class="p-3">104</td><td class="p-3">108</td><td class="p-3 font-bold text-primary">212</td></tr>
+            <tr class="bg-surface-container-low"><td class="p-3 font-semibold">65 - 69 Th</td><td class="p-3">101</td><td class="p-3">110</td><td class="p-3 font-bold text-primary">211</td></tr>
+            <tr><td class="p-3 font-semibold">70 - 74 Th</td><td class="p-3">53</td><td class="p-3">55</td><td class="p-3 font-bold text-primary">108</td></tr>
+            <tr class="bg-surface-container-low"><td class="p-3 font-semibold">75 Th Lebih</td><td class="p-3">36</td><td class="p-3">50</td><td class="p-3 font-bold text-primary">86</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Mata Pencaharian -->
+  <section class="bg-surface rounded-3xl p-6 md:p-10 border border-outline-variant/60 shadow-sm" data-aos="fade-up">
+    <div class="flex items-center gap-3 mb-6 pb-4 border-b border-outline-variant/40">
+      <span class="material-symbols-outlined text-primary text-3xl">work</span>
+      <h2 class="font-headline-md text-2xl text-primary font-bold">Mata Pencaharian Masyarakat</h2>
+    </div>
+
+    <p class="font-body-md text-on-surface-variant leading-relaxed text-sm md:text-base mb-6">
+      Mata pencaharian masyarakat Desa Sumberagung beragam, meliputi sektor pertanian, peternakan, perdagangan, jasa, serta berbagai usaha mikro. Berdasarkan potensi desa yang diidentifikasi dalam program KKN, sektor pertanian masih menjadi salah satu aktivitas ekonomi yang menonjol, didukung oleh komoditas seperti padi, tebu, jagung, dan sawi. Selain itu, masyarakat juga mengembangkan usaha peternakan, perdagangan, dan UMKM sebagai sumber penghasilan.
+    </p>
+
+    <div class="overflow-x-auto rounded-2xl border border-outline-variant/60 shadow-xs">
+      <table class="w-full text-left text-xs md:text-sm border-collapse">
+        <thead>
+          <tr class="bg-primary/10 text-primary font-bold border-b border-outline-variant/60">
+            <th class="p-4 border-r border-outline-variant/40 w-1/3">Jenis Pekerjaan</th>
+            <th class="p-4">Keterangan</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-outline-variant/40 text-on-surface-variant">
+          <tr><td class="p-4 font-bold text-primary">Petani</td><td class="p-4">Salah satu mata pencaharian utama masyarakat berdasarkan potensi pertanian desa.</td></tr>
+          <tr class="bg-surface-container-low"><td class="p-4 font-bold text-primary">Peternak</td><td class="p-4">Terdapat aktivitas peternakan sapi, kambing, dan ayam secara mandiri maupun skala usaha.</td></tr>
+          <tr><td class="p-4 font-bold text-primary">Pedagang</td><td class="p-4">Masyarakat menjalankan berbagai usaha perdagangan produk pangan dan UMKM.</td></tr>
+          <tr class="bg-surface-container-low"><td class="p-4 font-bold text-primary">Buruh</td><td class="p-4">Sektor buruh tani, bangunan, dan manufaktur lokal.</td></tr>
+          <tr><td class="p-4 font-bold text-primary">Wirausaha</td><td class="p-4">Terdapat berbagai usaha mikro, kriya, dan industri rumah tangga.</td></tr>
+          <tr class="bg-surface-container-low"><td class="p-4 font-bold text-primary">Lainnya</td><td class="p-4">Meliputi pekerjaan pada sektor jasa, perangkat desa, dan profesi lainnya.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 9. Tingkat Pendidikan -->
+  <section class="bg-surface rounded-3xl p-6 md:p-10 border border-outline-variant/60 shadow-sm" data-aos="fade-up">
+    <div class="flex items-center gap-3 mb-6 pb-4 border-b border-outline-variant/40">
+      <span class="material-symbols-outlined text-primary text-3xl">school</span>
+      <h2 class="font-headline-md text-2xl text-primary font-bold">Tingkat Pendidikan</h2>
+    </div>
+
+    <p class="font-body-md text-on-surface-variant leading-relaxed text-sm md:text-base mb-6">
+      Peningkatan kualitas sumber daya manusia menjadi salah satu aspek penting dalam pembangunan Desa Sumberagung. Masyarakat memiliki latar belakang pendidikan yang beragam, mulai dari pendidikan dasar hingga perguruan tinggi. Keberagaman tingkat pendidikan tersebut menjadi modal penting dalam mendukung pembangunan desa, meningkatkan kesejahteraan masyarakat, serta mendorong daya saing sumber daya manusia.
+    </p>
+
+    <div class="overflow-x-auto rounded-2xl border border-outline-variant/60 shadow-xs">
+      <table class="w-full text-left text-xs md:text-sm border-collapse">
+        <thead>
+          <tr class="bg-primary/10 text-primary font-bold border-b border-outline-variant/60">
+            <th class="p-4 border-r border-outline-variant/40 w-1/3">Jenjang Pendidikan</th>
+            <th class="p-4">Keterangan</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-outline-variant/40 text-on-surface-variant">
+          <tr><td class="p-4 font-semibold text-on-surface">Sekolah Dasar (SD / Sederajat)</td><td class="p-4">Fasilitas SD Negeri tersedia di kawasan desa.</td></tr>
+          <tr class="bg-surface-container-low"><td class="p-4 font-semibold text-on-surface">Sekolah Menengah Pertama (SMP / Sederajat)</td><td class="p-4">Didukung akses sekolah menengah di Kecamatan Weleri.</td></tr>
+          <tr><td class="p-4 font-semibold text-on-surface">Sekolah Menengah Atas (SMA / SMK / Sederajat)</td><td class="p-4">Lulusan SMA/SMK mendukung angkatan kerja produktif.</td></tr>
+          <tr class="bg-surface-container-low"><td class="p-4 font-semibold text-on-surface">Diploma / Sarjana (Perguruan Tinggi)</td><td class="p-4">Generasi muda berpendidikan tinggi mendukung inovasi desa.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 10. Fasilitas Pendukung Masyarakat -->
+  <section class="bg-surface rounded-3xl p-6 md:p-10 border border-outline-variant/60 shadow-sm" data-aos="fade-up">
+    <div class="flex items-center gap-3 mb-6 pb-4 border-b border-outline-variant/40">
+      <span class="material-symbols-outlined text-primary text-3xl">apartment</span>
+      <h2 class="font-headline-md text-2xl text-primary font-bold">Fasilitas Pendukung Masyarakat</h2>
+    </div>
+
+    <p class="font-body-md text-on-surface-variant leading-relaxed text-sm md:text-base mb-8">
+      Desa Sumberagung didukung oleh berbagai fasilitas umum yang menunjang aktivitas pemerintahan, pendidikan, kesehatan, ibadah, dan kegiatan sosial masyarakat.
+    </p>
+
+    <!-- Cards Grid Fasilitas -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mb-8">
+      <div class="p-4 bg-surface-container-low rounded-2xl border border-outline-variant/40 flex items-center gap-3">
+        <span class="material-symbols-outlined text-primary text-2xl">account_balance</span>
+        <span class="font-bold text-xs md:text-sm text-on-surface">Kantor Desa</span>
+      </div>
+      <div class="p-4 bg-surface-container-low rounded-2xl border border-outline-variant/40 flex items-center gap-3">
+        <span class="material-symbols-outlined text-primary text-2xl">meeting_room</span>
+        <span class="font-bold text-xs md:text-sm text-on-surface">Balai Desa</span>
+      </div>
+      <div class="p-4 bg-surface-container-low rounded-2xl border border-outline-variant/40 flex items-center gap-3">
+        <span class="material-symbols-outlined text-primary text-2xl">health_and_safety</span>
+        <span class="font-bold text-xs md:text-sm text-on-surface">Posyandu Dusun</span>
+      </div>
+      <div class="p-4 bg-surface-container-low rounded-2xl border border-outline-variant/40 flex items-center gap-3">
+        <span class="material-symbols-outlined text-primary text-2xl">school</span>
+        <span class="font-bold text-xs md:text-sm text-on-surface">Sekolah SD/TK</span>
+      </div>
+      <div class="p-4 bg-surface-container-low rounded-2xl border border-outline-variant/40 flex items-center gap-3">
+        <span class="material-symbols-outlined text-primary text-2xl">mosque</span>
+        <span class="font-bold text-xs md:text-sm text-on-surface">Masjid & Musholla</span>
+      </div>
+      <div class="p-4 bg-surface-container-low rounded-2xl border border-outline-variant/40 flex items-center gap-3">
+        <span class="material-symbols-outlined text-primary text-2xl">sports_soccer</span>
+        <span class="font-bold text-xs md:text-sm text-on-surface">Lapangan Olahraga</span>
+      </div>
+      <div class="p-4 bg-surface-container-low rounded-2xl border border-outline-variant/40 flex items-center gap-3">
+        <span class="material-symbols-outlined text-primary text-2xl">local_hospital</span>
+        <span class="font-bold text-xs md:text-sm text-on-surface">Fasilitas Kesehatan</span>
+      </div>
+      <div class="p-4 bg-surface-container-low rounded-2xl border border-outline-variant/40 flex items-center gap-3">
+        <span class="material-symbols-outlined text-primary text-2xl">route</span>
+        <span class="font-bold text-xs md:text-sm text-on-surface">Jalan Usaha Tani</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Penutup -->
+  <section class="bg-gradient-to-br from-primary via-primary-container to-tertiary text-white rounded-3xl p-8 md:p-12 text-center shadow-xl overflow-hidden relative" data-aos="fade-up">
+    <div class="relative z-10 max-w-3xl mx-auto space-y-5">
+      <h2 class="font-headline-lg-mobile md:font-headline-lg text-2xl md:text-3xl font-bold">
+        Fondasi untuk Terus Berkembang
+      </h2>
+      <p class="font-body-md text-sm md:text-base text-white/90 leading-relaxed">
+        Dengan kondisi geografis yang mendukung, potensi sumber daya alam yang beragam, serta semangat gotong royong masyarakat, Desa Sumberagung memiliki peluang besar untuk terus berkembang. Informasi pada halaman ini menjadi gambaran awal untuk mengenal desa sebelum menjelajahi lebih jauh berbagai potensi, budaya, UMKM, dan kegiatan pemberdayaan masyarakat yang ada di Desa Sumberagung.
+      </p>
+      <div class="pt-4 flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="{% url 'potensi' %}" class="bg-white text-primary font-label-md text-sm font-bold px-8 py-3.5 rounded-full hover:bg-primary-fixed transition-colors inline-flex items-center justify-center gap-2">
+          Jelajahi Potensi Desa
+          <span class="material-symbols-outlined text-lg">arrow_forward</span>
+        </a>
+        <a href="{% url 'umkm_list' %}" class="bg-white/10 backdrop-blur-md border border-white/30 text-white font-label-md text-sm font-semibold px-8 py-3.5 rounded-full hover:bg-white/20 transition-colors inline-flex items-center justify-center gap-2">
+          Lihat UMKM Desa
+          <span class="material-symbols-outlined text-lg">storefront</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+{% endblock %}
+
+

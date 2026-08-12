@@ -1,0 +1,83 @@
+<!-- TopNavBar Shared Component -->
+<nav class="docked full-width top-0 sticky z-50 bg-surface/95 backdrop-blur-md shadow-xs border-b border-outline-variant/30 transition-all duration-300" id="main-nav">
+  
+  <!-- Row 1: Brand Logo Header -->
+  <div class="flex items-center justify-between w-full px-4 md:px-8 py-2.5 max-w-container-max mx-auto border-b border-outline-variant/20">
+    <a class="text-lg md:text-xl font-headline-lg font-bold text-primary flex items-center gap-2 shrink-0 hover:opacity-90 transition-opacity" href="{% url 'home' %}">
+      <span class="material-symbols-outlined text-2xl text-primary" style="font-variation-settings: 'FILL' 1;">landscape</span>
+      <span class="tracking-tight whitespace-nowrap">Jelajah Sumberagung</span>
+    </a>
+    
+    <div class="flex items-center gap-3">
+      <!-- Mobile / Tablet Hamburger Button -->
+      <button class="xl:hidden text-primary p-1.5 focus:outline-none shrink-0" id="mobile-menu-btn" onclick="toggleMobileMenu()">
+        <span class="material-symbols-outlined text-2xl" id="menu-icon">menu</span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Row 2: 11 Navigation Menu Items (Desktop / Laptop) -->
+  <div class="hidden xl:flex items-center justify-center gap-1.5 lg:gap-2.5 px-4 py-2 border-b border-outline-variant/20 bg-surface-container-low/40">
+    <a class="font-label-md text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors {% if request.resolver_match.url_name == 'home' %}text-primary bg-primary/10 font-bold{% else %}text-on-surface-variant hover:text-primary hover:bg-surface-container-low{% endif %}" href="{% url 'home' %}">HOME</a>
+    <a class="font-label-md text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors {% if request.resolver_match.url_name == 'profil' %}text-primary bg-primary/10 font-bold{% else %}text-on-surface-variant hover:text-primary hover:bg-surface-container-low{% endif %}" href="{% url 'profil' %}">PROFIL</a>
+    <a class="font-label-md text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors {% if request.resolver_match.url_name == 'potensi' %}text-primary bg-primary/10 font-bold{% else %}text-on-surface-variant hover:text-primary hover:bg-surface-container-low{% endif %}" href="{% url 'potensi' %}">POTENSI</a>
+    <a class="font-label-md text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors {% if 'umkm' in request.path %}text-primary bg-primary/10 font-bold{% else %}text-on-surface-variant hover:text-primary hover:bg-surface-container-low{% endif %}" href="{% url 'umkm_list' %}">UMKM</a>
+    <a class="font-label-md text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors {% if 'insight' in request.path %}text-primary bg-primary/10 font-bold{% else %}text-on-surface-variant hover:text-primary hover:bg-surface-container-low{% endif %}" href="{% url 'insight_list' %}">INSIGHT</a>
+    <a class="font-label-md text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors {% if 'artikel' in request.path %}text-primary bg-primary/10 font-bold{% else %}text-on-surface-variant hover:text-primary hover:bg-surface-container-low{% endif %}" href="{% url 'artikel_list' %}">ARTIKEL</a>
+    <a class="font-label-md text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors {% if 'galeri' in request.path %}text-primary bg-primary/10 font-bold{% else %}text-on-surface-variant hover:text-primary hover:bg-surface-container-low{% endif %}" href="{% url 'galeri_list' %}">GALERI</a>
+    <a class="font-label-md text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors {% if 'kegiatan' in request.path %}text-primary bg-primary/10 font-bold{% else %}text-on-surface-variant hover:text-primary hover:bg-surface-container-low{% endif %}" href="{% url 'kegiatan_list' %}">KEGIATAN</a>
+    <a class="font-label-md text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors {% if 'pemberdayaan' in request.path %}text-primary bg-primary/10 font-bold{% else %}text-on-surface-variant hover:text-primary hover:bg-surface-container-low{% endif %}" href="{% url 'pemberdayaan' %}">PEMBERDAYAAN</a>
+    <a class="font-label-md text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors {% if 'edukasi' in request.path %}text-primary bg-primary/10 font-bold{% else %}text-on-surface-variant hover:text-primary hover:bg-surface-container-low{% endif %}" href="{% url 'edukasi_list' %}">EDUKASI</a>
+    <a class="font-label-md text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors {% if request.resolver_match.url_name == 'tentang' %}text-primary bg-primary/10 font-bold{% else %}text-on-surface-variant hover:text-primary hover:bg-surface-container-low{% endif %}" href="{% url 'tentang' %}">TENTANG</a>
+  </div>
+
+  <!-- Row 3: Search Bar Directly BELOW Menu Row -->
+  <div class="px-4 py-2 max-w-2xl mx-auto relative">
+    <form action="{% url 'search_global' %}" method="GET" class="flex items-center bg-surface-container-low rounded-full px-4 py-1.5 border border-outline-variant/60 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 shadow-xs transition-all">
+      <span class="material-symbols-outlined text-primary text-lg mr-2 shrink-0">search</span>
+      <input type="text" id="nav-search-input" name="q" value="{{ query|default:'' }}" placeholder="Cari artikel, UMKM, potensi, kegiatan, atau materi edukasi..." class="bg-transparent border-none text-xs text-on-surface focus:outline-none w-full font-medium" autocomplete="off">
+      <button type="submit" class="bg-primary text-white font-label-md text-xs font-bold px-4 py-1.5 rounded-full shrink-0 hover:bg-primary-container transition-colors ml-2">
+        Cari
+      </button>
+    </form>
+    
+    <!-- Floating Instant Search Results Dropdown -->
+    <div id="live-search-dropdown" class="absolute left-4 right-4 mt-2 bg-white border border-outline-variant/60 rounded-2xl shadow-xl max-h-[350px] overflow-y-auto z-50 hidden transition-all duration-300">
+      <div class="p-3 text-xs text-on-surface-variant font-semibold flex items-center gap-2" id="live-search-status">
+        <span class="material-symbols-outlined animate-spin text-base text-primary">sync</span>
+        <span>Mencari data...</span>
+      </div>
+      <div id="live-search-results-content" class="divide-y divide-outline-variant/30"></div>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="hidden xl:hidden bg-surface border-t border-outline-variant px-6 py-4 shadow-lg flex flex-col gap-2 transition-all duration-300" id="mobile-menu-drawer">
+    <a class="py-2 text-on-surface-variant hover:text-primary font-label-md text-xs border-b border-outline-variant/30 font-semibold" href="{% url 'home' %}">HOME</a>
+    <a class="py-2 text-on-surface-variant hover:text-primary font-label-md text-xs border-b border-outline-variant/30 font-semibold" href="{% url 'profil' %}">PROFIL DESA</a>
+    <a class="py-2 text-on-surface-variant hover:text-primary font-label-md text-xs border-b border-outline-variant/30 font-semibold" href="{% url 'potensi' %}">POTENSI DESA</a>
+    <a class="py-2 text-on-surface-variant hover:text-primary font-label-md text-xs border-b border-outline-variant/30 font-semibold" href="{% url 'umkm_list' %}">UMKM MITRA</a>
+    <a class="py-2 text-on-surface-variant hover:text-primary font-label-md text-xs border-b border-outline-variant/30 font-semibold" href="{% url 'insight_list' %}">INSIGHT KESEHATAN</a>
+    <a class="py-2 text-on-surface-variant hover:text-primary font-label-md text-xs border-b border-outline-variant/30 font-semibold" href="{% url 'artikel_list' %}">ARTIKEL & CERITA</a>
+    <a class="py-2 text-on-surface-variant hover:text-primary font-label-md text-xs border-b border-outline-variant/30 font-semibold" href="{% url 'galeri_list' %}">GALERI DESA</a>
+    <a class="py-2 text-on-surface-variant hover:text-primary font-label-md text-xs border-b border-outline-variant/30 font-semibold" href="{% url 'kegiatan_list' %}">KEGIATAN & AGENDA</a>
+    <a class="py-2 text-on-surface-variant hover:text-primary font-label-md text-xs border-b border-outline-variant/30 font-semibold" href="{% url 'pemberdayaan' %}">PROGRAM PEMBERDAYAAN</a>
+    <a class="py-2 text-on-surface-variant hover:text-primary font-label-md text-xs border-b border-outline-variant/30 font-semibold" href="{% url 'edukasi_list' %}">MATERI EDUKASI</a>
+    <a class="py-2 text-on-surface-variant hover:text-primary font-label-md text-xs border-b border-outline-variant/30 font-semibold" href="{% url 'tentang' %}">TENTANG WEBSITE</a>
+  </div>
+</nav>
+
+<script>
+  function toggleMobileMenu() {
+    const drawer = document.getElementById('mobile-menu-drawer');
+    const icon = document.getElementById('menu-icon');
+    if (drawer.classList.contains('hidden')) {
+      drawer.classList.remove('hidden');
+      icon.innerText = 'close';
+    } else {
+      drawer.classList.add('hidden');
+      icon.innerText = 'menu';
+    }
+  }
+</script>

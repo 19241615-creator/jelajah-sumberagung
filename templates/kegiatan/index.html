@@ -1,0 +1,220 @@
+{% extends 'base.html' %}
+
+{% block title %}Agenda & Kegiatan Desa - Jelajah Sumberagung{% endblock %}
+
+{% block content %}
+<style>
+  .glass-card {
+    background: rgba(251, 249, 245, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(228, 226, 222, 0.6);
+  }
+  .soft-shadow {
+    box-shadow: 0 4px 20px rgba(21, 66, 18, 0.06);
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+</style>
+
+<main class="flex-grow flex flex-col pb-section-gap">
+<!-- Hero Section -->
+<header class="relative w-full min-h-[45vh] md:min-h-[55vh] flex items-center justify-center overflow-hidden mb-12">
+  <div class="absolute inset-0 w-full h-full">
+    <div class="bg-cover bg-center w-full h-full absolute inset-0 z-0" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAFwJgpOzUbGPJe00FCcQIyS5gtQAlJsuCMpgeo2GJP34zsHPq6XQFYjpkrwdiWpRiHJOtH8RpLSi9jDxkCYlqR9z_9gGBDE5XNh6T7dFZD-aFkz_-UQDLtnCOr-NBbivOuGEUlWO9eIXYISEe6bYQOqPpb0fb4llp4HTKwX2hkaza1XbDYAtMlWhF_9KW9uojrXPejV6iWDKOzVSctBPE2VXgSzP5Lgf01A6RRsrU11-vJGgkZwUmD')"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-surface z-10"></div>
+  </div>
+  
+  <div class="relative z-20 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center py-16">
+    <span data-aos="zoom-in" class="inline-block px-4 py-1.5 rounded-full bg-primary-container/30 text-white backdrop-blur-md font-label-md text-xs font-semibold mb-6 shadow-sm border border-white/20">
+      Aktivitas & Program Pelayanan
+    </span>
+    <h1 data-aos="fade-up" data-aos-delay="100" class="font-display-lg text-3xl md:text-5xl text-white font-bold mb-6 md:w-3/4 mx-auto drop-shadow-md">
+      Agenda & <span class="text-primary-fixed">Kegiatan Desa</span>
+    </h1>
+    <p data-aos="fade-up" data-aos-delay="200" class="font-body-lg text-body-lg text-white/90 md:w-2/3 mx-auto leading-relaxed">
+      Aktivitas Gotong Royong, Program Pelayanan Posyandu, & Jadwal Acara Pemberdayaan Warga
+    </p>
+  </div>
+</header>
+
+
+  <!-- Main Content -->
+  <section class="max-w-container-max mx-auto w-full px-margin-mobile md:px-margin-desktop mt-8 md:mt-12">
+    <!-- Tabs Navigation -->
+    <div class="flex border-b border-outline-variant/60 mb-10 max-w-4xl mx-auto" data-aos="fade-up">
+      <button class="py-3.5 px-8 font-label-md text-sm md:text-base font-bold text-primary border-b-2 border-primary transition-all flex items-center gap-2" id="tab-mendatang" onclick="switchTab('mendatang')">
+        <span class="material-symbols-outlined text-lg">event</span>
+        Agenda Mendatang
+      </button>
+      <button class="py-3.5 px-8 font-label-md text-sm md:text-base font-semibold text-on-surface-variant border-b-2 border-transparent hover:text-primary transition-all flex items-center gap-2" id="tab-terlaksana" onclick="switchTab('terlaksana')">
+        <span class="material-symbols-outlined text-lg">history</span>
+        Kegiatan Terlaksana
+      </button>
+    </div>
+
+    <div class="max-w-4xl mx-auto">
+      <!-- Mendatang (Upcoming) Content Tab -->
+      <div class="tab-content active space-y-6" id="content-mendatang" data-aos="fade-up">
+        {% for ag in agenda_list %}
+        <article class="glass-card soft-shadow rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-6 md:gap-8 hover:-translate-y-1 transition-transform duration-300">
+          <div class="flex-shrink-0 flex flex-col items-center justify-center bg-primary text-white w-24 h-24 rounded-2xl shadow-xs">
+            <span class="font-display-lg text-3xl font-bold leading-none">{{ ag.tanggal|date:"d" }}</span>
+            <span class="font-label-sm text-xs font-semibold uppercase tracking-wider mt-1">{{ ag.tanggal|date:"b Y" }}</span>
+          </div>
+          <div class="flex-grow flex flex-col justify-center">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="px-3 py-1 bg-primary/10 text-primary font-label-sm text-xs font-bold rounded-full uppercase">Agenda Warga</span>
+            </div>
+            <h3 class="font-headline-md text-xl text-primary font-bold mb-2">{{ ag.judul }}</h3>
+            <p class="font-body-md text-xs md:text-sm text-on-surface-variant mb-4 leading-relaxed">{{ ag.deskripsi }}</p>
+            <div class="flex flex-wrap gap-4 font-label-md text-xs text-on-surface-variant mt-auto font-medium">
+              <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-primary text-base">schedule</span> {{ ag.tanggal|date:"d F Y" }}</div>
+              <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-primary text-base">location_on</span> {{ ag.lokasi }}</div>
+            </div>
+          </div>
+        </article>
+        {% empty %}
+        <!-- Sample Event Card 1 -->
+        <article class="glass-card soft-shadow rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-6 md:gap-8 hover:-translate-y-1 transition-transform duration-300">
+          <div class="flex-shrink-0 flex flex-col items-center justify-center bg-primary text-white w-24 h-24 rounded-2xl shadow-xs">
+            <span class="font-display-lg text-3xl font-bold leading-none">12</span>
+            <span class="font-label-sm text-xs font-semibold uppercase tracking-wider mt-1">Okt</span>
+          </div>
+          <div class="flex-grow flex flex-col justify-center">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="px-3 py-1 bg-primary/10 text-primary font-label-sm text-xs font-bold rounded-full uppercase">Kesehatan</span>
+            </div>
+            <h3 class="font-headline-md text-xl text-primary font-bold mb-2">Posyandu Balita & Skrining Kesehatan Dusun Krajan</h3>
+            <p class="font-body-md text-xs md:text-sm text-on-surface-variant mb-4 leading-relaxed">Kegiatan penimbangan balita, pengukuran tinggi badan, pemberian vitamin A, serta skrining gula darah gratis warga.</p>
+            <div class="flex flex-wrap gap-4 font-label-md text-xs text-on-surface-variant mt-auto font-medium">
+              <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-primary text-base">schedule</span> 08:00 - Selesai</div>
+              <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-primary text-base">location_on</span> Balai Desa Sumberagung</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Sample Event Card 2 -->
+        <article class="glass-card soft-shadow rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-6 md:gap-8 hover:-translate-y-1 transition-transform duration-300">
+          <div class="flex-shrink-0 flex flex-col items-center justify-center bg-secondary text-white w-24 h-24 rounded-2xl shadow-xs">
+            <span class="font-display-lg text-3xl font-bold leading-none">15</span>
+            <span class="font-label-sm text-xs font-semibold uppercase tracking-wider mt-1">Okt</span>
+          </div>
+          <div class="flex-grow flex flex-col justify-center">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="px-3 py-1 bg-secondary/10 text-secondary font-label-sm text-xs font-bold rounded-full uppercase">Pemberdayaan</span>
+            </div>
+            <h3 class="font-headline-md text-xl text-primary font-bold mb-2">Workshop Digital Marketing & QRIS UMKM</h3>
+            <p class="font-body-md text-xs md:text-sm text-on-surface-variant mb-4 leading-relaxed">Pelatihan pemanfaatan media sosial, desain kemasan modern, dan penerapan QRIS untuk meningkatkan penjualan produk lokal.</p>
+            <div class="flex flex-wrap gap-4 font-label-md text-xs text-on-surface-variant mt-auto font-medium">
+              <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-secondary text-base">schedule</span> 09:00 - 14:00 WIB</div>
+              <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-secondary text-base">location_on</span> Aula Balai Desa Sumberagung</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Sample Event Card 3 -->
+        <article class="glass-card soft-shadow rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-6 md:gap-8 hover:-translate-y-1 transition-transform duration-300">
+          <div class="flex-shrink-0 flex flex-col items-center justify-center bg-primary-container text-white w-24 h-24 rounded-2xl shadow-xs">
+            <span class="font-display-lg text-3xl font-bold leading-none">20</span>
+            <span class="font-label-sm text-xs font-semibold uppercase tracking-wider mt-1">Okt</span>
+          </div>
+          <div class="flex-grow flex flex-col justify-center">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="px-3 py-1 bg-primary/10 text-primary font-label-sm text-xs font-bold rounded-full uppercase">Masyarakat</span>
+            </div>
+            <h3 class="font-headline-md text-xl text-primary font-bold mb-2">Kerja Bakti Lingkungan & Pembersihan Irigasi</h3>
+            <p class="font-body-md text-xs md:text-sm text-on-surface-variant mb-4 leading-relaxed">Pembersihan saluran air dan jalan usaha tani serentak di Dusun Bojong, Kemiri, dan Krajan persiapan musim hujan.</p>
+            <div class="flex flex-wrap gap-4 font-label-md text-xs text-on-surface-variant mt-auto font-medium">
+              <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-primary text-base">schedule</span> 06:00 - 10:00 WIB</div>
+              <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-primary text-base">location_on</span> Seluruh Dusun Desa Sumberagung</div>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+
+      <!-- Terlaksana (Archive) Content Tab -->
+      <div class="tab-content space-y-4" id="content-terlaksana">
+        {% for ar in arsip_list %}
+        <div class="bg-surface rounded-2xl p-5 flex flex-col md:flex-row gap-4 md:items-center border border-outline-variant/60 shadow-xs hover:border-primary/40 transition-all">
+          <div class="w-full md:w-36 font-label-md text-xs font-bold text-secondary flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm">calendar_month</span>
+            {{ ar.tanggal|date:"d M Y" }}
+          </div>
+          <div class="flex-grow">
+            <h4 class="font-headline-md text-base font-bold text-on-surface mb-0.5">{{ ar.judul }}</h4>
+            <p class="font-body-md text-xs text-on-surface-variant leading-relaxed">{{ ar.deskripsi }}</p>
+          </div>
+          <div class="flex-shrink-0">
+            <span class="px-3 py-1 bg-surface-container-high text-on-surface-variant font-label-sm text-xs font-bold rounded-full">Terlaksana</span>
+          </div>
+        </div>
+        {% empty %}
+        <!-- Archive Sample 1 -->
+        <div class="bg-surface rounded-2xl p-5 flex flex-col md:flex-row gap-4 md:items-center border border-outline-variant/60 shadow-xs">
+          <div class="w-full md:w-36 font-label-md text-xs font-bold text-secondary flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm">calendar_month</span>
+            05 Okt 2026
+          </div>
+          <div class="flex-grow">
+            <h4 class="font-headline-md text-base font-bold text-on-surface mb-0.5">Skrining Kesehatan Lansia & Senam Sehat</h4>
+            <p class="font-body-md text-xs text-on-surface-variant leading-relaxed">Pemeriksaan rutin tekanan darah, gula darah, dan penimbangan BB untuk 120 warga lansia Desa Sumberagung.</p>
+          </div>
+          <div class="flex-shrink-0">
+            <span class="px-3 py-1 bg-primary/10 text-primary font-label-sm text-xs font-bold rounded-full">Kesehatan</span>
+          </div>
+        </div>
+
+        <!-- Archive Sample 2 -->
+        <div class="bg-surface rounded-2xl p-5 flex flex-col md:flex-row gap-4 md:items-center border border-outline-variant/60 shadow-xs">
+          <div class="w-full md:w-36 font-label-md text-xs font-bold text-secondary flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm">calendar_month</span>
+            28 Sep 2026
+          </div>
+          <div class="flex-grow">
+            <h4 class="font-headline-md text-base font-bold text-on-surface mb-0.5">Sosialisasi Perilaku Hidup Bersih & Sehat (PHBS)</h4>
+            <p class="font-body-md text-xs text-on-surface-variant leading-relaxed">Penyuluhan cuci tangan pakai sabun dan kesehatan lingkungan bagi siswa SD Negeri Desa Sumberagung.</p>
+          </div>
+          <div class="flex-shrink-0">
+            <span class="px-3 py-1 bg-secondary/10 text-secondary font-label-sm text-xs font-bold rounded-full">Pemberdayaan</span>
+          </div>
+        </div>
+
+        <!-- Archive Sample 3 -->
+        <div class="bg-surface rounded-2xl p-5 flex flex-col md:flex-row gap-4 md:items-center border border-outline-variant/60 shadow-xs">
+          <div class="w-full md:w-36 font-label-md text-xs font-bold text-secondary flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm">calendar_month</span>
+            15 Sep 2026
+          </div>
+          <div class="flex-grow">
+            <h4 class="font-headline-md text-base font-bold text-on-surface mb-0.5">Penyaluran Bantuan Bibit Padi Unggul</h4>
+            <p class="font-body-md text-xs text-on-surface-variant leading-relaxed">Distribusi bibit tanaman padi dan pupuk organik bagi kelompok tani Dusun Kemiri dan Bojong.</p>
+          </div>
+          <div class="flex-shrink-0">
+            <span class="px-3 py-1 bg-primary/10 text-primary font-label-sm text-xs font-bold rounded-full">Pertanian</span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  function switchTab(tabId) {
+    // Update Tab Buttons
+    document.getElementById('tab-mendatang').className = tabId === 'mendatang' 
+      ? 'py-3.5 px-8 font-label-md text-sm md:text-base font-bold text-primary border-b-2 border-primary transition-all flex items-center gap-2'
+      : 'py-3.5 px-8 font-label-md text-sm md:text-base font-semibold text-on-surface-variant border-b-2 border-transparent hover:text-primary transition-all flex items-center gap-2';
+    
+    document.getElementById('tab-terlaksana').className = tabId === 'terlaksana'
+      ? 'py-3.5 px-8 font-label-md text-sm md:text-base font-bold text-primary border-b-2 border-primary transition-all flex items-center gap-2'
+      : 'py-3.5 px-8 font-label-md text-sm md:text-base font-semibold text-on-surface-variant border-b-2 border-transparent hover:text-primary transition-all flex items-center gap-2';
+
+    // Update Content Visibility
+    document.getElementById('content-mendatang').classList.toggle('active', tabId === 'mendatang');
+    document.getElementById('content-terlaksana').classList.toggle('active', tabId === 'terlaksana');
+  }
+</script>
+{% endblock %}
